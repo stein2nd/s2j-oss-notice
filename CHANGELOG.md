@@ -4,6 +4,12 @@
 
 ## [unreleased]
 
+## [0.0.3] 2026-12-07
+
+### Fixed
+
+* CI — 姉妹 checkout (`_ack/s2j-acknowledgements`) を ESLint / Prettier 対象外にし、`tsconfigRootDir` を本パッケージ根に固定 (`eslint.config.js`、`.prettierignore`、`.gitignore`)
+
 ## [0.0.2] 2026-12-07
 
 ### Added
@@ -39,6 +45,7 @@
 
 開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Ack 連携仕様・テスト。
 
-[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.2...HEAD
+[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.3...HEAD
+[0.0.3]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.3
 [0.0.2]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.2
 [0.0.1]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.1
