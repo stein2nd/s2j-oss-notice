@@ -17,10 +17,7 @@ function componentsTable(packages: PackageRecord[]): string {
   return lines.join("\n");
 }
 
-function licenseTextsSection(
-  packages: PackageRecord[],
-  extracted: ExtractedLicense[],
-): string[] {
+function licenseTextsSection(packages: PackageRecord[], extracted: ExtractedLicense[]): string[] {
   const { blocks } = buildLicenseBlocks(packages, extracted);
   if (blocks.length === 0) {
     return [];

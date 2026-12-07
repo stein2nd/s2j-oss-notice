@@ -121,7 +121,10 @@ function mapPackagesV1(doc: PackageLockV2, warnings: string[]): PackageRecord[] 
   return packages;
 }
 
-export function parsePackageLock(doc: PackageLockV2, options?: { dev?: boolean }): ParsePackageLockResult {
+export function parsePackageLock(
+  doc: PackageLockV2,
+  options?: { dev?: boolean },
+): ParsePackageLockResult {
   const warnings: string[] = [];
   const lockVersion = doc.lockfileVersion ?? 1;
 

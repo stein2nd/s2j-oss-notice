@@ -1,10 +1,7 @@
 import { TOOL_VERSION } from "../../compat/tool-version.js";
 import type { ExtractedLicense, NoticeDocument } from "../../types/notice.js";
 import { buildLicenseBlocks, componentsRows } from "../onot-shared/licenses.js";
-import {
-  copyrightNoticeLine,
-  offerOfSourceParagraphs,
-} from "../onot-shared/offer-of-source.js";
+import { copyrightNoticeLine, offerOfSourceParagraphs } from "../onot-shared/offer-of-source.js";
 
 function escapeHtml(value: string): string {
   return value

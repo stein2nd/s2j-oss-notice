@@ -86,18 +86,21 @@ Output Renderer (onot-markdown / html / text / …)
 
 ```text
 src/
-├── bin/cli.ts
+├── bin/                    # init | doctor | generate
+├── init/onot-template.ts   # --preset 解決 (ADR-006)
 ├── compat/onot-cli.ts      # argv 正規化 (L1)
 ├── core/
-├── adapters/
-│   ├── spdx/
-│   ├── composer/
-│   └── npm/
+├── adapters/               # spdx, cyclonedx, lockfile, onot-config
 ├── renderers/
-│   └── onot-markdown/      # ゴールデン準拠 (L1)
-├── types/
 └── index.ts
+config/
+├── onot.yaml.example       # デフォルト init (= shared 複製)
+└── presets/<id>/           # C1 同梱 (sync:presets)
+scripts/
+├── sync-ack-onot-presets.mjs
+└── test-doctor.sh          # ONOT-DOC-001…010
 test/
+├── preset-onot-parity.test.ts
 ├── fixtures/
 └── onot-version.txt        # 比較用 onot ピン (1.2.x)
 ```
@@ -108,8 +111,9 @@ test/
 2. **互換レイヤ:** `compat/onot-cli.ts` と `renderers/onot-markdown/` を、Ack backend 対応 (レベル L1) と同時に分離する。
 3. **テスト:** upstream `slice_notice` 相当の fixture + 正規化 diff → パーサー単体 → Ack E2E (onot 併走)。
 4. **onot ピン:** [test/onot-version.txt](../test/onot-version.txt) に Ack と同系のバージョンを記載。
-5. **`init` サブコマンド:** 薄型のみ (`onot.yaml` テンプレートコピー)。**フルホスト** (preset / `ack.config.json` / venv) は Ack `init` が正本 ([decisions/004-doctor-and-init-scope.md](./decisions/004-doctor-and-init-scope.md))。
-6. **warnings:** CLI は stderr (onot 同様)。API は `warnings[]` ([api.md](./api.md))。
+5. **`init` サブコマンド:** 薄型 (`onot.yaml` テンプレートコピー)。`--preset` は `src/init/onot-template.ts` でパス解決 (`dir` のみ `shared`、他 ID は専用 file のみ、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md))。**フルホスト** (`ack.config.json` / venv) は Ack `init` が正本 ([decisions/004-doctor-and-init-scope.md](./decisions/004-doctor-and-init-scope.md))。
+6. **preset テンプレート:** 機械正本は姉妹 `presets/**` → `npm run sync:presets` → `config/presets/` (手動コミット、`prepack` なし)。
+7. **warnings:** CLI は stderr (onot 同様)。API は `warnings[]` ([api.md](./api.md))。
 
 ## 技術スタック `{@architecture:s-h007}`
 

@@ -23,10 +23,7 @@ describe("runDoctorCommand", () => {
   });
 
   it("validates SPDX input path", async () => {
-    const code = await runDoctorCommand([
-      "--input",
-      join(fixtureDir, "slice-minimal.spdx.json"),
-    ]);
+    const code = await runDoctorCommand(["--input", join(fixtureDir, "slice-minimal.spdx.json")]);
     expect(code).toBe(0);
   });
 

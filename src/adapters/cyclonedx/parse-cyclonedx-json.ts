@@ -46,7 +46,10 @@ function registerNamedLicense(
   return candidate;
 }
 
-function licenseExpression(component: CycloneDxComponent, refs: Map<string, ExtractedLicense>): string | null {
+function licenseExpression(
+  component: CycloneDxComponent,
+  refs: Map<string, ExtractedLicense>,
+): string | null {
   const parts: string[] = [];
   for (const entry of component.licenses ?? []) {
     if (entry.expression?.trim()) {
@@ -73,7 +76,11 @@ function licenseExpression(component: CycloneDxComponent, refs: Map<string, Extr
   return parts.length === 1 ? parts[0]! : parts.join(" AND ");
 }
 
-function mapComponent(component: CycloneDxComponent, refs: Map<string, ExtractedLicense>, warnings: string[]): PackageRecord | null {
+function mapComponent(
+  component: CycloneDxComponent,
+  refs: Map<string, ExtractedLicense>,
+  warnings: string[],
+): PackageRecord | null {
   const name = component.name?.trim();
   if (!name) {
     warnings.push("skipped CycloneDX component without name");

@@ -5,7 +5,7 @@
 * `generate --config` が `company:` を Notice 本文に反映
 * `doctor` が `onot.yaml` (onot v1.2.x `company:`) を検証
 
-フェーズ **C** は「**Ack `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Ack と同じ `onot.yaml` ひな型** を配布します。
+フェーズ **C** は「**Ack `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Ack と同じ `onot.yaml` テンプレート** を配布します（**完了**）。
 
 参照: [ADR-004](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/004-doctor-and-init-scope.md) (G2)、[pipeline-integration.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/pipeline-integration.md)、姉妹 [presets.md](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/presets.md) § パッケージレイアウト。
 
@@ -23,13 +23,13 @@
   * `macos-app` / `ios-app` / `wordpress` / `dir` (`dir` は `shared` フォールバック)
 * `-o` / `--force` / `--cwd` は維持。`--preset` 未指定は汎用 `config/onot.yaml.example`。
 
-### テンプレ正本
+### テンプレート正本（採用 C1）
 
-推奨 **C1**: 姉妹 `presets/**/onot.yaml.example` を `prepack` / CI で `config/presets/` に複製。採用案を ADR-006に追記。
+姉妹 `presets/**/onot.yaml.example` → `npm run sync:presets` → `config/presets/` + `config/onot.yaml.example`（= `shared`）。**手動コミット**（`prepack` 自動同期はしない）。CI は parity テストで検知。
 
 ### 契約テスト
 
-* 姉妹 preset 例とのバイト一致 (改行のみ許容可)
+* 姉妹 preset 例との **バイト完全一致**（改行正規化なし）
 * `ONOT-DOC-010` (preset init スモーク)
 
 ## スコープ外

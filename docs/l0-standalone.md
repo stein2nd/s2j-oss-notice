@@ -17,7 +17,7 @@ L1 (SPDX → `OSS_Notice_*.md`) は [pipeline-integration.md](./pipeline-integra
 
 ## インストール `{@l0-standalone:s-h002}`
 
-Node.js **22+** のみです。オプションで `s2j-oss-notice init` は `onot.yaml` ひな型のみ (L0では通常不要)。
+Node.js **22+** のみです。オプションで `s2j-oss-notice init` は `onot.yaml` テンプレートのみ (L0では `--config` を使う場合のみ。[cli.md](./cli.md) § `init`)
 
 ```bash
 npm i -D @s2j/oss-notice

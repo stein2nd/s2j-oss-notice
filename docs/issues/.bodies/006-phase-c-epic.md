@@ -1,10 +1,11 @@
-ADR-006 フェーズ C/D の横断トラッキングです。
+ADR-006フェーズ C/D の横断トラッキングです。
 
-* [ ] Ack: preset コメント・正本パス整備 — https://github.com/stein2nd/s2j-acknowledgements/issues/2
-* [ ] oss-notice: `init --preset` + 同期契約テスト — https://github.com/stein2nd/s2j-oss-notice/issues/1
-* [ ] [ADR-006](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/006-onot-yaml-config-and-presets.md) フェーズ C を「実装済」に更新
-* [ ] フェーズ D: `android-app` は Ack preset 実装後にのみ oss-notice に `--preset android-app` を追加
+* [x] Ack: preset コメント・正本パス整備 — https://github.com/stein2nd/s2j-acknowledgements/issues/2
+* [x] oss-notice: `init --preset` + 同期契約テスト — https://github.com/stein2nd/s2j-oss-notice/issues/1
+* [x] [ADR-006](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/006-onot-yaml-config-and-presets.md) フェーズ C を「実装済」に更新
+* [x] フェーズ C 締め: Ack #2後 `npm run sync:presets` コミット + parity / `test:doctor`
+* [ ] フェーズ D: `android-app` は Ack preset 実装後にのみ oss-notice に `--preset android-app` を追加([ADR-006 § D](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/006-onot-yaml-config-and-presets.md))
 
-トラッキング正本: [docs/issues/006-phase-c.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/issues/006-phase-c.md)
+**フェーズ C:** 2026-12-07完了。**フェーズ D** は本 Epic ではなく [status.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/status.md) / ADR-006で追跡。
 
-**推奨マージ順:** Ack #2 → oss-notice #1 → Epic クローズ。
+トラッキング正本: [docs/issues/006-phase-c.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/issues/006-phase-c.md)。履歴: [docs/archive/008-epic-adr006-phase-cd.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/archive/008-epic-adr006-phase-cd.md)。

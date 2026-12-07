@@ -28,7 +28,9 @@ Notice エンジンは **`onot`** または **`oss-notice`** ([ADR-001](./decisi
 
 移行期デフォルトはホスト側ポリシーです。S2J 最終形は **`oss-notice` をデフォルト** とします (姉妹 [**Ack v0.2.0**](https://github.com/stein2nd/s2j-acknowledgements) 以降、全 preset の `defaults.json` に `engine: oss-notice`、`init` で venv スキップ)。
 
-**`android-app` preset** は姉妹側 **未実装 (Backlog)**。oss-notice だけ先行して preset を足さない ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md))。
+**`android-app` preset** は姉妹側 **未実装 (Backlog)**。oss-notice だけ先行して preset を足さない ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) フェーズ D)。
+
+**`onot.yaml` テンプレート (C1):** 機械正本は姉妹 `presets/**/onot.yaml.example`。本パッケージは `npm run sync:presets` + **Git コミット** (`prepack` 自動同期はしない)。CI は姉妹 checkout + `ACK_REPO` でバイト parity ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) § C1)。
 
 ## コマンド形 (L1) `{@pipeline-integration:s-h003}`
 

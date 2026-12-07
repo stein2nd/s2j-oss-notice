@@ -25,6 +25,7 @@ Commands:
 
 Examples:
   s2j-oss-notice init
+  s2j-oss-notice init --preset macos-app
   s2j-oss-notice generate -i sbom.spdx.json -f md -o ./out --config onot.yaml
   s2j-oss-notice doctor --input sbom.spdx.json
   s2j-oss-notice --version

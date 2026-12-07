@@ -91,5 +91,15 @@ assert_exit_code "${STATUS}" 0
 assert_contains "${OUTPUT}" "onot.yaml company"
 pass_test "ONOT-DOC-009"
 
+log_test "ONOT-DOC-010"
+TMP_PRESET="$(mktemp -d)"
+run_cli init --cwd "${TMP_PRESET}" --preset macos-app
+assert_exit_code "${STATUS}" 0
+assert_contains "${OUTPUT}" "onot.yaml"
+test -f "${TMP_PRESET}/onot.yaml"
+PRESET_BODY="$(cat "${TMP_PRESET}/onot.yaml")"
+assert_contains "${PRESET_BODY}" "macos-app"
+pass_test "ONOT-DOC-010"
+
 echo ""
 echo "All doctor / local quality checks passed."

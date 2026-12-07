@@ -24,8 +24,8 @@ function mapPackage(pkg: SpdxPackage, warnings: string[]): PackageRecord | null 
   const version = (pkg.versionInfo ?? "").trim() || "UNKNOWN";
 
   const repository =
-    pkg.externalRefs?.find((ref) => ref.referenceType?.toLowerCase() === "purl")?.referenceLocator ??
-    null;
+    pkg.externalRefs?.find((ref) => ref.referenceType?.toLowerCase() === "purl")
+      ?.referenceLocator ?? null;
 
   return {
     name,

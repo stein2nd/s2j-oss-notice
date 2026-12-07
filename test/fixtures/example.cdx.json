@@ -18,7 +18,14 @@
       "type": "library",
       "name": "bar",
       "version": "0.9",
-      "licenses": [{ "license": { "name": "Custom Bar License", "text": { "content": "Permission is hereby granted to do anything with Bar." } } }]
+      "licenses": [
+        {
+          "license": {
+            "name": "Custom Bar License",
+            "text": { "content": "Permission is hereby granted to do anything with Bar." }
+          }
+        }
+      ]
     }
   ]
 }

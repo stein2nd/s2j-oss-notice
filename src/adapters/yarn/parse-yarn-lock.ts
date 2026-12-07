@@ -93,7 +93,10 @@ function parseBerryPackageKey(key: string): { name: string; version: string } {
   return { name: unquoted, version: "UNKNOWN" };
 }
 
-function parseYarnBerry(doc: Record<string, unknown>, options?: { dev?: boolean }): LockfileParseResult {
+function parseYarnBerry(
+  doc: Record<string, unknown>,
+  options?: { dev?: boolean },
+): LockfileParseResult {
   const warnings: string[] = [];
   const includeDev = options?.dev ?? false;
   const packages: PackageRecord[] = [];

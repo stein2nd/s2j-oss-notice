@@ -12,6 +12,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Checkout s2j-acknowledgements (preset parity)
+        uses: actions/checkout@v5
+        with:
+          repository: stein2nd/s2j-acknowledgements
+          path: _ack/s2j-acknowledgements
+
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
@@ -19,4 +25,8 @@ jobs:
           cache: npm
 
       - run: npm ci
+        env:
+          ACK_REPO: ${{ github.workspace }}/_ack/s2j-acknowledgements
       - run: npm run test:doctor
+        env:
+          ACK_REPO: ${{ github.workspace }}/_ack/s2j-acknowledgements

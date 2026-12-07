@@ -42,7 +42,9 @@ function mapXmlComponent(raw: Record<string, unknown>): CycloneDxComponent {
     if (typeof expression === "string" && expression.trim()) {
       licenses.push({ expression: expression.trim() });
     }
-    for (const lic of asArray(licensesNode.license as Record<string, unknown> | Record<string, unknown>[])) {
+    for (const lic of asArray(
+      licensesNode.license as Record<string, unknown> | Record<string, unknown>[],
+    )) {
       const mapped = mapXmlLicense(lic);
       if (mapped) {
         licenses.push({ license: mapped });

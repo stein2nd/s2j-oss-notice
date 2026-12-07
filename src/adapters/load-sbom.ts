@@ -3,7 +3,10 @@ import { loadCycloneDxFromFile } from "./cyclonedx/load-cyclonedx.js";
 import { loadSpdxFromFile } from "./spdx/load-spdx.js";
 import type { SbomParseResult } from "./sbom-types.js";
 
-export async function loadSbomFromFile(path: string, kind: "spdx" | "cyclonedx"): Promise<SbomParseResult> {
+export async function loadSbomFromFile(
+  path: string,
+  kind: "spdx" | "cyclonedx",
+): Promise<SbomParseResult> {
   if (kind === "cyclonedx") {
     return loadCycloneDxFromFile(path);
   }

@@ -27,7 +27,10 @@ export function parsePnpmPackageKey(key: string): { name: string; version: strin
   };
 }
 
-export function parsePnpmLock(doc: PnpmLockDocument, options?: { dev?: boolean }): LockfileParseResult {
+export function parsePnpmLock(
+  doc: PnpmLockDocument,
+  options?: { dev?: boolean },
+): LockfileParseResult {
   const warnings: string[] = [];
   const includeDev = options?.dev ?? false;
   const packages: PackageRecord[] = [];

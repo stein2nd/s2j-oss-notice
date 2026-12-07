@@ -2,9 +2,9 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-11-25 |
+| 最終更新 | 2026-12-07 |
 | 仕様版 (正本) | [specs.md](specs.md) → **1.0.0-spec** |
-| npm パッケージ | `@s2j/oss-notice` **0.0.1** ([package.json](../package.json)) |
+| npm パッケージ | `@s2j/oss-notice` **0.0.2** ([package.json](../package.json)) |
 | onot 比較ピン | [test/onot-version.txt](../test/onot-version.txt) → **1.2.0** |
 
 ---
@@ -33,6 +33,7 @@
 | CLI / exit code | [cli.md](cli.md) |
 | 優先度 P0– P2 | [priorities.md](priorities.md) |
 | Ack `pipeline.engine` | [pipeline-integration.md](pipeline-integration.md) |
+| `onot.yaml` / preset / Epic C/D | [decisions/006-onot-yaml-config-and-presets.md](decisions/006-onot-yaml-config-and-presets.md)、[issues/006-phase-c.md](issues/006-phase-c.md) |
 | アーキテクチャー・ライセンス全文方針 | [architecture.md](architecture.md) |
 | API | [api.md](api.md) |
 
@@ -45,18 +46,20 @@
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (100%) |
 | --- | --- | --- | --- |
 | 仕様 (`docs/`) | 実装済み | 100 | [§仕様・ドキュメント](#status-spec-docs) (7/7) |
-| **L1** Ack backend (P0) | 実装済み | 100 | [§L1](#status-l1) (9/9) |
+| **L1** Ack backend (P0) | 実装済み | 100 | [§L1](#status-l1) (11/11) |
 | **L2** onot CLI 互換 (P1) | 実装済み | 100 | [§L2](#status-l2) (8/8) |
 | **L3** 入出力パリティ (P2) | 実装済み | 100 | [§L3](#status-l3) (7/7) |
 | **L0** lockfile 直通 (P1) | 実装済み | 100 | [§L0](#status-l0) (8/8) |
 | TypeScript API | 実装済み | 100 | [§API](#status-api) (4/4) |
-| テスト・ローカル品質 | 実装済み | 100 | [§品質](#status-quality) (7/7) |
+| テスト・ローカル品質 | 実装済み | 100 | [§品質](#status-quality) (9/9) |
 | Ack パイプライン統合 | 実装済み | 100 | [§Ack 連携](#status-ack) (4/4) |
-| CLI `doctor` (スタンドアローン) | 実装済み | 100 | [§doctor](#status-doctor) (1/1) |
+| CLI `doctor` (スタンドアローン) | 実装済み | 100 | [§doctor](#status-doctor) (2/2) |
 
 **L1完了定義 (npm v1.0.0想定):** **L1チェックリストは100%**。**Ack 連携** は姉妹側で実装済み (姉妹リポジトリへのマージ PR のみ任意)。
 
-**プロダクトゴール (L3):** チェックリスト **55項目中55項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
+**プロダクトゴール (L3):** チェックリスト **61項目中61項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
+
+**横断 (ADR-006Epic):** フェーズ A – C 完了 (2026-12-07)。フェーズ D は [§Epic トラッキング](#status-s-status-adr006-epic)(100% 分母外)。
 
 ## 100% 完了条件チェックリスト `{@status:s100}`
 
@@ -68,7 +71,8 @@
 * [x] [status.md](status.md) 実装状況の入口と本チェックリスト
 * [x] `docs/` 分割正本 ([domain](domain.md) / [architecture](architecture.md) / [cli](cli.md) 等)
 * [x] [decisions/](decisions/) ADR (pipeline / output / 正本)
-* [x] [docs_mod/SPEC.md](../docs_mod/SPEC.md) 草案0.2凍結
+* [x] [docs_mod/SPEC.md](../docs_mod/SPEC.md) — 正本は `docs/` に移行済み (スタブ)
+* [x] [docs_mod/README.md](../docs_mod/README.md) — 番号規則・昇格フロー
 * [x] GitHub 向け `npm run lint:docs` ([package.json](../package.json))
 * [x] `scripts/apply-heading-tags.py` と `npm run docs:heading-tags` ([specs.md](specs.md) 移行チェックリスト、見出し追加時に実行)
 
@@ -78,6 +82,8 @@
 
 * [x] SPDX JSON アダプタ (`src/adapters/spdx/`)
 * [x] `onot.yaml` 読み取り (`company:` 等)
+* [x] `company:` を Notice 本文に反映 (ADR-006A)
+* [x] `init --preset` + C1同梱テンプレート (ADR-006C、[cli.md](cli.md) § `init`)
 * [x] `generate -i sbom -f md -o <dir> --config onot.yaml`
 * [x] `OSS_Notice_*.md` ファイル名 ([renderers/onot-markdown/](../src/renderers/onot-markdown/))
 * [x] `onot-markdown` レンダラー + fixture テスト
@@ -92,11 +98,11 @@
 
 * [x] 繰り返し `-f` / `--output-dir` (`-o`)
 * [x] `-f html` / `-f text` (`txt`)
-* [x] exit code0–4意味 ([cli.md](cli.md))
+* [x] exit code **0** – **4** 意味 ([cli.md](cli.md))
 * [x] `--json` / `-q` / `warning:` / `wrote {path}`
-* [x] `--strict` (終了コード3)
+* [x] `--strict` (終了コード **3**)
 * [x] `--stdout` (テキスト単一形式)
-* [x] 未知形式 exit2
+* [x] 未知形式 exit **2**
 * [x] 契約テスト (`src/compat/onot-cli.contract.test.ts`)
 
 ### L3: 入出力パリティ (P2) `{@status:s-status-l3}`
@@ -142,6 +148,8 @@
 * [x] `npm run test:doctor` (`scripts/test-doctor.sh`、CI と同内容 + CLI スモーク)
 * [x] GitHub Actions (test / lint / docs / build) (`.github/workflows/ci.yml`)
 * [x] onot ゴールデン diff を CI で実行 (`npm test` 内)
+* [x] Ack プリセットバイト parity (`test/preset-onot-parity.test.ts`、CI `ACK_REPO`)
+* [x] ONOT-DOC-010: プリセット `init` スモーク (`npm run test:doctor`)
 
 ### Ack パイプライン統合 `{@status:s-status-ack}`
 
@@ -157,6 +165,18 @@
 正本: [cli.md](cli.md) — Ack `doctor` が engine 確認の正本
 
 * [x] `s2j-oss-notice doctor` (Node v22+、bundled カタログ、`-i` 形式判定、`src/bin/doctor.ts`)
+* [x] `onot.yaml` / `company:` 検証 (ADR-006B、`inspectOnotConfig`)
+
+## ADR-006Epic トラッキング (分母外) `{@status:s-status-adr006-epic}`
+
+正本: [issues/006-phase-c.md](issues/006-phase-c.md)、[ADR-006](decisions/006-onot-yaml-config-and-presets.md)
+
+| 項目 | 状態 |
+| --- | --- |
+| フェーズ A/B/C (oss-notice) | 完了 |
+| 姉妹 Ack #2 (preset コメント、`presets.md` C1段落) | 完了 (2026-12-07) |
+| `sync:presets` + parity / `test:doctor` | ローカル検証済 |
+| フェーズ D `android-app` | 待機 (Ack preset 先行) |
 
 ## ゲート外・任意 `{@status:s-status-gates}`
 
@@ -165,7 +185,7 @@
 | # | 内容 | 備考 |
 | --- | --- | --- |
 | G1 | onot Electron / desktop UI | [onot-parity.md](onot-parity.md) 非対象 |
-| G2 | `init` で `onot.yaml` 生成 | ✅ 薄型 `init` ([ADR-004](decisions/004-doctor-and-init-scope.md))、Ack `init` がフル正本 |
+| G2 | `init` で `onot.yaml` 生成 | ✅ 薄型 `init` + `--preset` (ADR-006C1)、Ack `init` がフル正本 |
 | G3 | Excel SBOM ingest | onot にあるが S2J ホスト典型外 |
 | G4 | npm **v2.0.0** 以降の L0単体製品化 | ✅ [ADR-005](decisions/005-npm-release-l0-standalone.md)、[l0-standalone.md](l0-standalone.md) (tag は v1.0.0後) |
 | G5 | 本 CLI `doctor` と Ack `doctor` の重複回避 | ✅ [ADR-004](decisions/004-doctor-and-init-scope.md)、`doctor` スコープ分離 |
@@ -176,7 +196,7 @@
 
 ## 全体スナップショット (レベル別) `{@status:s-h005}`
 
-[onot-parity.md](onot-parity.md) と同期 (2026-11-25時点)。
+[onot-parity.md](onot-parity.md) と同期 (2026-12-07時点)。
 
 | レベル | 完了率 (チェックリスト) | ひと言 |
 | --- | --- | --- |
@@ -204,7 +224,9 @@
 | `generateNotice` API | ✅ | [api.md](api.md) と L0– L3同期 |
 | onot ゴールデン diff | ✅ | `test/golden-slice.test.ts` |
 | `pipeline.engine: "oss-notice"` | ✅ | 姉妹 `notice-generate.ts` |
-| `doctor` | ✅ | スタンドアローン (`doctor` サブコマンド) |
+| `doctor` | ✅ | スタンドアローン + `onot.yaml` 検証 |
+| `init --preset` | ✅ | C1同梱、Ack バイト parity |
+| `company:` → Notice 本文 | ✅ | ADR-006A |
 
 ---
 
@@ -214,11 +236,10 @@
 
 | # | initiative | 状態 |
 | --- | --- | --- |
-| 1 | onot ゴールデン diff + CI | 完了 (Vitest / GitHub Actions) |
-| 2 | `@s2j/acknowledgements` `engine: "oss-notice"` | 完了 (ローカル姉妹実装) |
-| 3 | bundled license カタログ拡充 (L1P0) | 完了 (`licenses.json`) |
-| 4 | CycloneDX XML | 完了 |
-| 5 | `test:doctor` / GitHub Actions | 完了 (`npm run test:doctor`) |
+| 1 | フェーズ D `android-app` | 待機 (Ack preset 後、[ADR-006](decisions/006-onot-yaml-config-and-presets.md) § D) |
+| 2 | onot ゴールデン diff + CI | 完了 |
+| 3 | `@s2j/acknowledgements` `engine: "oss-notice"` | 完了 |
+| 4 | `test:doctor` (010含む) / CI `ACK_REPO` | 完了 |
 
 ---
 
@@ -231,6 +252,7 @@
 * **L0: 拡張** — Composer / npm lock、`acknowledgements-markdown`
 * **L2** — 複数 `-f`、`html` / `text`、exit code、契約テスト
 * **L3 (第一段)** — CycloneDX JSON、`--online`、`-f pdf` 最小
+* **ADR-006 (0.0.2)** — `company:` 本文反映、`doctor` `onot.yaml`、`init --preset` + C1、テンプレート解決の厳格化 ([CHANGELOG.md](../CHANGELOG.md))
 
 ---
 
@@ -239,4 +261,5 @@
 * [specs.md](specs.md) — 仕様書一覧
 * [onot-parity.md](onot-parity.md) — 置き換えレベルと検証
 * [pipeline-integration.md](pipeline-integration.md) — Ack 連携
+* [issues/006-phase-c.md](issues/006-phase-c.md) — ADR-006 (Epic トラッキング)
 * [README.md](../README.md) — クイックスタート

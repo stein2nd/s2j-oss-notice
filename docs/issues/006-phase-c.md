@@ -1,14 +1,21 @@
 # ADR-006フェーズ C/D — Issue トラッキング
 
-[ADR-006](../decisions/006-onot-yaml-config-and-presets.md) のフェーズ C (`init --preset`) とフェーズ D (`android-app` 待ち) 用の文案・登録先です。
+[ADR-006](../decisions/006-onot-yaml-config-and-presets.md) のフェーズ C (`init --preset`) とフェーズ D (`android-app` 待ち) 用です。
 
-| # | リポジトリ | タイトル | GitHub |
-| --- | --- | --- | --- |
-| 1 | `s2j-oss-notice` | `feat(init): ADR-006 フェーズ C — init --preset と Ack preset onot.yaml 同期` | https://github.com/stein2nd/s2j-oss-notice/issues/1 |
-| 2 | `s2j-acknowledgements` | `chore(presets): onot.yaml.example を oss-notice init --preset 同期の正本にする` | https://github.com/stein2nd/s2j-acknowledgements/issues/2 |
-| 3 | `s2j-oss-notice` | Epic: ADR-006フェーズ C/D — onot.yaml preset テンプレと Android 待ち行列 | https://github.com/stein2nd/s2j-oss-notice/issues/2 |
+| # | 状態 | GitHub |
+| --- | --- | --- |
+| 1: oss-notice `init --preset` | **完了** (C1、`sync:presets`、ONOT-DOC-010) | https://github.com/stein2nd/s2j-oss-notice/issues/1 |
+| 2: Ack preset 文言 | **完了** | https://github.com/stein2nd/s2j-acknowledgements/issues/2 |
+| 3: Epic | **フェーズ C 完了** (D は ADR / status 追跡) | https://github.com/stein2nd/s2j-oss-notice/issues/2 |
 
-**推奨マージ順:** Issue **2** (Ack コメント整備) → Issue **1** (oss-notice `prepack` 複製 + CLI) → Epic をクローズ。
+**同期:** `npm run sync:presets` + **手動コミット** (`prepack` 自動同期は **しない**)。**CI:** [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) が姉妹を checkout し `ACK_REPO` で `preset-onot-parity` を実行。
+
+**受け入れ (Issue1):**
+
+* [x] `init --preset` 4プリセット + Ack とバイト一致 (契約テスト)
+* [x] デフォルト `init` → `onot.yaml.example` = `shared` 複製
+* [x] `test:doctor` (010含む)
+* [x] ADR-006 (C1記載)、README / cli.md
 
 ---
 
@@ -23,7 +30,7 @@
 * `generate --config` が `company:` を Notice 本文に反映
 * `doctor` が `onot.yaml` (onot v1.2.x `company:`) を検証
 
-フェーズ **C** は「**Ack `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Ack と同じ `onot.yaml` ひな型** を配布します。
+フェーズ **C** は「**Ack `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Ack と同じ `onot.yaml` テンプレート** を配布します (**完了**)。
 
 参照: [ADR-004](../decisions/004-doctor-and-init-scope.md) (G2)、[pipeline-integration.md](../pipeline-integration.md)、姉妹 [presets.md](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/presets.md) § パッケージレイアウト。
 
@@ -43,21 +50,15 @@
   * `wordpress` → `presets/wordpress/onot.yaml.example` 相当
   * `dir` → `presets/shared/onot.yaml.example` 相当 (Ack と同じフォールバック規則)
 * 既存: `-o` / `--force` / `--cwd` は維持。
-* `--preset` 未指定時は現状どおり **汎用** `config/onot.yaml.example` (後方互換)。
+* `--preset` 未指定時は `config/onot.yaml.example` (**`shared` と同一**、`sync:presets` で更新)。
 
-### テンプレ正本 (要決定)
+### テンプレート正本 (**採用 C1**)
 
-| 案 | 概要 | 推奨 |
-| --- | --- | --- |
-| **C1: ビルド時コピー同期** | 姉妹 `presets/**/onot.yaml.example` を `prepack` / CI で `config/presets/` に複製 | **推奨** |
-| **C2: npm 共有パッケージ** | `@s2j/onot-yaml-templates` 等 | preset 増加時に検討 |
-| **C3** | 手動の二重管理 (本 repo に手コピー) | **非推奨** |
-
-採用案は **ADR-006に追記** します。
+姉妹 `presets/**` → `npm run sync:presets` → `config/presets/` + `onot.yaml.example`。`prepack` 自動同期は **しない**。
 
 ### 契約テスト
 
-* 複製後の各 file が姉妹 preset 例と **バイト一致** (改行のみ許容可)。
+* 姉妹 clone 時 **バイト完全一致** (改行正規化なし)。
 * `init --preset macos-app` スモーク。
 * `npm run test:doctor` に **ONOT-DOC-010** を追加。
 
@@ -77,12 +78,9 @@
 
 * 姉妹: `s2j-acknowledgements` Issue **2** (本ファイルの Issue 表)
 
-## 受け入れ条件
+## 受け入れ条件 (履歴)
 
-* [ ] `init --preset` が4preset で動作し、姉妹 `init` がコピーする file と内容が一致
-* [ ] 汎用 `init` (preset なし) は従来どおり
-* [ ] 契約テスト + `test:doctor` 通過
-* [ ] ADR-006に採用案と正本パスを記載
+* [x] 上記 (**2026-12-07完了**)
 
 ## 参考 (姉妹パス)
 
@@ -103,7 +101,7 @@ presets/
 
 ## 背景
 
-[S2J OSS Notice ADR-006](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/006-onot-yaml-config-and-presets.md) フェーズ C で、姉妹 `@s2j/oss-notice` が `init --preset` から **本リポジトリの `presets/**/onot.yaml.example` と同期したテンプレ** を配布する予定です。
+[S2J OSS Notice ADR-006](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/006-onot-yaml-config-and-presets.md) フェーズ C で、姉妹 `@s2j/oss-notice` が `init --preset` から **本リポジトリの `presets/**/onot.yaml.example` と同期したテンプレート** を配布します。
 
 正本は [presets.md](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/presets.md) § パッケージレイアウト のとおり、`init` が未存在時のみ `onot.yaml` にコピーします。
 
@@ -117,11 +115,11 @@ presets/
 
 3. **`android-app`** は本 issue では追加しない (Backlog 先行)
 
-4. **同期契約** を presets.md または ADR に1段落 (oss-notice `prepack` 複製)
+4. **同期契約** を presets.md に1段落 (正本は姉妹 `presets/**` → oss-notice は `npm run sync:presets` + 手動コミット、`prepack` は使わない)
 
 ## 受け入れ条件
 
-* [ ] 4プリセット + shared の example がホスト・ラベルのコメントを持つ
+* [ ] CLI の4ID 用 example + `presets/shared` がホスト向けコメントを持つ (`dir` は shared 由来)
 * [ ] example が `sktelecom/onot` リンクのみに依存しない
 * [ ] パス変更時は CHANGELOG に破壊的変更として記載
 
@@ -135,12 +133,15 @@ presets/
 
 ### 本文
 
-* [ ] Ack: preset コメント・正本パス整備 (Issue2)
-* [ ] oss-notice: `init --preset` + 同期契約テスト (Issue **1**)
-* [ ] [ADR-006](../decisions/006-onot-yaml-config-and-presets.md) フェーズ C を「実装済」に更新
-* [ ] フェーズ D: `android-app` は Ack preset 実装後にのみ oss-notice に `--preset android-app` を追加
+* [x] Ack: preset コメント、正本パス整備 (Issue **2**)
+* [x] oss-notice: `init --preset` + 同期契約テスト (Issue **1**)
+* [x] [ADR-006](../decisions/006-onot-yaml-config-and-presets.md) フェーズ C を「実装済」に更新
+* [x] フェーズ C 締め: `npm run sync:presets` + parity / `test:doctor` 通過 (2026-12-07)
+* [ ] フェーズ D: `android-app` は Ack preset 実装後にのみ oss-notice に `--preset android-app` を追加 ([ADR-006](../decisions/006-onot-yaml-config-and-presets.md) § D)
 
-トラッキング正本: [docs/issues/006-phase-c.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/issues/006-phase-c.md)
+トラッキング正本: [docs/issues/006-phase-c.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/issues/006-phase-c.md)。履歴: [docs/archive/008](../archive/008-epic-adr006-phase-cd.md)。
+
+**フェーズ C:** Epic #2クローズ (2026-12-07)。**フェーズ D** は本ファイルと [status.md](../status.md) で継続追跡。
 
 ---
 
@@ -164,7 +165,7 @@ gh issue create \
   --body-file docs/issues/.bodies/006-phase-c-oss.md
 
 gh issue create \
-  --title "Epic: ADR-006 フェーズ C/D — onot.yaml preset テンプレと android 待ち行列" \
+  --title "Epic: ADR-006 フェーズ C/D — onot.yaml preset テンプレートと android 待ち行列" \
   --label "enhancement" \
   --body-file docs/issues/.bodies/006-phase-c-epic.md
 ```

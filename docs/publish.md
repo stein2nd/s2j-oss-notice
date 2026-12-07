@@ -20,9 +20,9 @@
 
 ```zsh
 npm run pack:check
-git tag v0.0.1   # 例: version と一致
+git tag v0.0.2   # 例: package.json version と一致
 git push origin main --tags
-gh release create v0.0.1 --title "v0.0.1" --notes-file CHANGELOG-excerpt.md
+gh release create v0.0.2 --title "v0.0.2" --notes-file CHANGELOG-excerpt.md
 ```
 
 公開:
@@ -35,10 +35,12 @@ gh release create v0.0.1 --title "v0.0.1" --notes-file CHANGELOG-excerpt.md
 `package.json` の `files`:
 
 * `dist/` (ビルド成果物、`prepare` で生成)
-* `config/` (`onot.yaml.example`)
+* `config/` (`onot.yaml.example`、`presets/**/onot.yaml.example` — [ADR-006](decisions/006-onot-yaml-config-and-presets.md) C1)
 * `README.md`、`LICENSE`
 
 `docs/` は tarball に含めません (正本は GitHub)。
+
+**メンテナンス (preset テンプレート):** 姉妹 [s2j-acknowledgements](https://github.com/stein2nd/s2j-acknowledgements) を clone し `ACK_REPO=… npm run sync:presets` で `config/` を更新してからリリースコミットする ([ADR-006](decisions/006-onot-yaml-config-and-presets.md) C1)。
 
 ## 初回公開で `404` / `401` のとき `{@publish:s-trouble}`
 
@@ -53,13 +55,13 @@ gh release create v0.0.1 --title "v0.0.1" --notes-file CHANGELOG-excerpt.md
 
 新規パッケージでは、CI / `npm publish` 成功後も npm ページは **Temporary Holding Version (`0.0.0-stage`)** のままです。**0.0.1** 等の tarball は公開キューに入り、**2FA 付き承認** 後に `latest` になります ([Staged publishing](https://docs.npmjs.com/staged-publishing/))。
 
-### npmjs.com (推奨)
+### npmjs.com (推奨) `{@publish:s-npmjs-com}`
 
 1. ログイン → プロフィール → **Staged Packages** (またはパッケージ `@s2j/oss-notice` の管理画面)
 2. **0.0.1** を確認 → **Approve** (認証アプリで2FA)
 3. 数分後: `npm view @s2j/oss-notice version --prefer-online` が **0.0.1** になる
 
-### CLI
+### CLI `{@publish:s-cli}`
 
 ```zsh
 npm stage list @s2j/oss-notice

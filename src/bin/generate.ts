@@ -10,11 +10,7 @@ import { YarnLockError } from "../adapters/yarn/parse-yarn-lock.js";
 import { OnotConfigError } from "../adapters/onot-config.js";
 import { CycloneDxParseError } from "../adapters/cyclonedx/parse-cyclonedx-json.js";
 import { SpdxParseError } from "../adapters/spdx/parse-spdx-json.js";
-import {
-  isBinaryFormat,
-  normalizeOnotFormat,
-  ONOT_FORMATS,
-} from "../compat/onot-formats.js";
+import { isBinaryFormat, normalizeOnotFormat, ONOT_FORMATS } from "../compat/onot-formats.js";
 import {
   GenerateError,
   LicenseResolveError,
@@ -50,9 +46,10 @@ export async function runGenerateCommand(argv: string[]): Promise<number> {
       ).argParser(collectInput),
     )
     .addOption(
-      new Option("-f, --format <format>", "output format: html, text, md, pdf (repeatable)").argParser(
-        collectFormat,
-      ),
+      new Option(
+        "-f, --format <format>",
+        "output format: html, text, md, pdf (repeatable)",
+      ).argParser(collectFormat),
     )
     .option("-o, --output-dir <dir>", "directory for OSS_Notice_* files (onot-compatible)")
     .addOption(new Option("--output <dir>", "alias for --output-dir").hideHelp())
@@ -86,11 +83,7 @@ export async function runGenerateCommand(argv: string[]): Promise<number> {
 
   const outputDir = opts.outputDir ?? opts.output;
 
-  const inputPaths = opts.input
-    ? Array.isArray(opts.input)
-      ? opts.input
-      : [opts.input]
-    : [];
+  const inputPaths = opts.input ? (Array.isArray(opts.input) ? opts.input : [opts.input]) : [];
 
   if (inputPaths.length === 0) {
     console.error("error: --input is required\n");

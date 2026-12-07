@@ -24,8 +24,7 @@ function resolveFormats(options: GenerateNoticeOptions): OnotRenderFormat[] {
     return options.formats;
   }
   const single = options.format ?? "md";
-  const normalized =
-    single === "markdown" ? "md" : (normalizeOnotFormat(single) ?? "md");
+  const normalized = single === "markdown" ? "md" : (normalizeOnotFormat(single) ?? "md");
   return [normalized];
 }
 

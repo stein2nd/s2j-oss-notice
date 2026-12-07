@@ -2,7 +2,7 @@
 
 **仕様版:** 1.0.0-spec  
 **正本:** `docs/` (本ディレクトリ)  
-**スナップショット:** [docs_mod/SPEC.md](../docs_mod/SPEC.md) (草案0.2、2026-11-25凍結)
+**スナップショット (索引):** [docs_mod/SPEC.md](../docs_mod/SPEC.md) → 正本は本 `docs/` ディレクトリ (2026-11-25移行済み)
 
 TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[onot](https://github.com/sktelecom/onot) を **置き換え可能な OSS Notice エンジン** とする **設計上の目標** に、onot CLI 契約 (入力 SBOM、設定 YAML、出力 Notice、終了コード) を段階的に整合させます。
 
@@ -39,8 +39,10 @@ TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[o
 | 機能優先度 | [priorities.md](./priorities.md) |
 | onot / 第三者ライセンス | [license-onot.md](./license-onot.md) |
 | 実装 vs 仕様 | [status.md](./status.md) |
+| 昇格済み草案スナップショット | [archive/](./archive/README.md) |
 | L0単体ホスト (G4) | [l0-standalone.md](./l0-standalone.md) |
 | npm semver (v1 / v2) | [decisions/005-npm-release-l0-standalone.md](./decisions/005-npm-release-l0-standalone.md) |
+| `onot.yaml` / preset / Epic C/D | [decisions/006-onot-yaml-config-and-presets.md](./decisions/006-onot-yaml-config-and-presets.md)、[issues/006-phase-c.md](./issues/006-phase-c.md) |
 | ADR | [decisions/](./decisions/) |
 
 ## 仕様書一覧 `{@specs:s-h003}`
@@ -49,7 +51,9 @@ TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[o
 | --- | --- |
 | [domain.md](./domain.md) | 用語、目的・非目的、関連プロダクト |
 | [architecture.md](./architecture.md) | 設計方針、パイプライン、データモデル、リポジトリ構成、実装ガイド |
-| [cli.md](./cli.md) | `generate` (onot 互換 / ネイティブ)、exit code、`doctor` |
+| [cli.md](./cli.md) | `generate` (onot 互換 / ネイティブ)、`init --preset`、`doctor`、`exit code` |
+| [publish.md](./publish.md) | npm 同梱 (`config/presets/`)、`sync:presets` メンテ |
+| [archive/](./archive/README.md) | 昇格済み草案スナップショット (007/008) |
 | [api.md](./api.md) | `generateNotice()`。L1は CLI 契約が正本 |
 | [onot-parity.md](./onot-parity.md) | 置き換えレベル、機能対応表、成果物互換、テスト |
 | [pipeline-integration.md](./pipeline-integration.md) | `@s2j/acknowledgements` との統合 |
@@ -92,3 +96,4 @@ TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[o
 | 2026-11-25 | 0.2 | onot 置き換え、レビュー反映 (docs_mod) |
 | 2026-11-25 | **1.0.0-spec** | `docs/` 分割正本化 |
 | 2026-11-25 | 1.0.0-spec | [移行チェックリスト](#specs-s-h006) 6/6完了 (姉妹 `pipeline.engine` 追随) |
+| 2026-12-07 | 1.0.0-spec | [ADR-006](./decisions/006-onot-yaml-config-and-presets.md) フェーズ C/D 正本化 (008昇格)、`npm` **0.0.2** |

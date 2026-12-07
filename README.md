@@ -10,17 +10,19 @@ S2J OSS Notice は、SPDX / CycloneDX SBOM (onot 互換の **Ack backend**) ま�
 
 置き換えレベルの略称 (L0– L3) と名称の対応は [onot-parity.md](docs/onot-parity.md) を参照してください。
 
-[S2J Acknowledgements](https://github.com/stein2nd/s2j-acknowledgements) と組み合わせると Syft → Feluda → Notice → `ACKNOWLEDGEMENTS.md`、単体では [lockfile 直通の利用](docs/l0-standalone.md) 向けです。
+[S2J Acknowledgements](https://github.com/stein2nd/s2j-acknowledgements) (**v0.2.0+** 推奨、`pipeline.engine: "oss-notice"` デフォルト、**Python venv 不要**) と組み合わせると Syft → Feluda → Notice → `ACKNOWLEDGEMENTS.md`。単体では [lockfile 直通](docs/l0-standalone.md) 向けです。
 
 ## Features
 
-* **CLI**: `init` / `doctor` / `generate` (Ack backend は onot 型 argv、lockfile 直通は `--out-file`)
-* **Ack backend**: SPDX JSON / CycloneDX → `OSS_Notice_*.md`、`onot.yaml`、bundled ライセンスカタログ (オフライン)
-* **lockfile 直通**: `composer.lock`、npm / pnpm / yarn lock → `--out-file` で単一 Markdown、複数 lock マージ、`--resolve-license-text` 任意
-* **onot CLI 互換** / **入出力パリティ**: 主要フラグ、`exit code`、HTML / Text / PDF、CycloneDX 方言 (`docs/onot-parity.md`)
-* **Ack 連携**: `pipeline.engine: "oss-notice"` のコマンド形を [pipeline-integration.md](docs/pipeline-integration.md) で定義 (Syft / engine 診断は Ack `doctor` が正本)
-* **API**: `generateNotice()` (`@s2j/oss-notice` エクスポート)
-* **品質**: Vitest (onot ゴールデン diff)、`test:doctor` (ONOT-DOC-001…008)、ESLint + `tsc6`、docs は `@s2j/docs-linter`
+* **CLI**: `init` / `doctor` / `generate` — Ack backend は onot 型 argv、lockfile 直通は `--out-file` ([cli.md](docs/cli.md))
+* **`init`**: 薄型 `onot.yaml` テンプレート。`--preset macos-app | ios-app | wordpress | dir` は姉妹 Ack と **同期テンプレート** ([ADR-006](docs/decisions/006-onot-yaml-config-and-presets.md) C1)。フルホストは Ack `init --preset`
+* **`doctor`**: Node、bundled ライセンスカタログ、任意 `-i`、**`onot.yaml` / `company:`** (onot v1.2.x)。Syft / `ack.config.json` は **Ack `doctor`** が正本 ([ADR-004](docs/decisions/004-doctor-and-init-scope.md))
+* **`generate`**: `--config onot.yaml` の `company:` を Notice 本文 (著作権行、Offer of Source 等) に反映
+* **Ack backend**: SPDX JSON / CycloneDX → `OSS_Notice_*.md`、bundled ライセンスカタログ (オフライン)
+* **lockfile 直通**: `composer.lock`、npm / pnpm / yarn lock → 複数 lock マージ、`--resolve-license-text` 任意
+* **onot 互換**: 主要フラグ、exit code、HTML / Text / PDF (`docs/onot-parity.md`)
+* **API**: `generateNotice()` (`@s2j/oss-notice`)
+* **品質**: Vitest、`test:doctor` (ONOT-DOC-001…010)、`npm run lint`(ESLint + `tsc6` + Prettier)、`lint:docs`
 
 ## License
 
@@ -64,10 +66,12 @@ npx s2j-oss-notice generate \
   --out-file ./ACKNOWLEDGEMENTS.md
 ```
 
-**Ack backend (SBOM、スタンドアローン例):**
+**Ack backend (SBOM のみ・薄型オンボーディング):**
 
 ```zsh
-npx s2j-oss-notice init
+npx s2j-oss-notice init --preset macos-app   # ios-app | wordpress | dir (dir は shared テンプレート)
+# または npx s2j-oss-notice init             # デフォルト = Ack presets/shared と同一
+npx s2j-oss-notice doctor                    # 任意: onot.yaml / カタログ（./onot.yaml があれば自動検証）
 npx s2j-oss-notice generate \
   -i ./sbom.spdx.json \
   -f md \
@@ -75,7 +79,17 @@ npx s2j-oss-notice generate \
   --config ./onot.yaml
 ```
 
-Syft パイプラインでは [@s2j/acknowledgements](https://github.com/stein2nd/s2j-acknowledgements) と `pipeline.engine: "oss-notice"` を推奨します。詳細は [l0-standalone.md](docs/l0-standalone.md)、[pipeline-integration.md](docs/pipeline-integration.md)。
+**フルパイプライン (推奨):** `ack.config.json` と Syft は Ack 側です。
+
+```zsh
+npm install -D @s2j/acknowledgements@^0.2.0 @s2j/oss-notice
+npx s2j-acknowledgements init --preset macos-app
+npx s2j-acknowledgements doctor
+npx @s2j/oss-notice doctor                   # 任意: Notice カタログ / onot.yaml
+npx s2j-acknowledgements generate --config ack.config.json
+```
+
+詳細: [pipeline-integration.md](docs/pipeline-integration.md)、[l0-standalone.md](docs/l0-standalone.md)。
 
 ### Host `package.json` scripts
 
@@ -86,7 +100,8 @@ Syft パイプラインでは [@s2j/acknowledgements](https://github.com/stein2n
     "notice:acknowledgements": "s2j-oss-notice generate -i composer.lock -f md --out-file ACKNOWLEDGEMENTS.md"
   },
   "devDependencies": {
-    "@s2j/oss-notice": "^1.0.0"
+    "@s2j/acknowledgements": "^0.2.0",
+    "@s2j/oss-notice": "^0.0.2"
   }
 }
 ```
@@ -95,8 +110,8 @@ Syft パイプラインでは [@s2j/acknowledgements](https://github.com/stein2n
 
 | 層 | 役割 |
 | --- | --- |
-| `@s2j/acknowledgements` | Syft / Feluda / `ack.config.json`、成果物コピー |
-| `@s2j/oss-notice` | Notice エンジン (`generate` 子プロセス) |
+| `@s2j/acknowledgements` | Syft / Feluda / `ack.config.json`、`init --preset`、`doctor`(パイプライン) |
+| `@s2j/oss-notice` | Notice `generate` 子プロセス、**任意**の薄型 `init` / `doctor`(カタログ・`onot.yaml`) |
 
 ```json
 {
@@ -113,12 +128,12 @@ Syft パイプラインでは [@s2j/acknowledgements](https://github.com/stein2n
 
 | コマンド | 説明 |
 | --- | --- |
-| `init` | 薄型: `onot.yaml` ひな型のみ (フルホストは Ack `init`) |
-| `doctor` | スタンドアローン診断 (Node、bundled カタログ、任意 `-i`) |
-| `generate` | Ack backend: `-o <dir>` + SBOM。lockfile 直通: `--out-file` + lockfile |
+| `init` | `onot.yaml` テンプレート。`--preset <name>`(Ack 同期)、`-o` / `--force` / `--cwd` |
+| `doctor` | Node、カタログ、任意 `-i`、**`onot.yaml`**(`--config` または `./onot.yaml`) |
+| `generate` | SBOM: `-o <dir>` + `--config`。lockfile: `--out-file` + 任意 `--config` |
 | `help` / `--version` | 使用法、バージョン |
 
-正本: [docs/cli.md](docs/cli.md)。
+サブコマンドごとの exit code は [docs/cli.md](docs/cli.md) の各節が正本です。
 
 ## Documentation
 
@@ -132,15 +147,15 @@ Syft パイプラインでは [@s2j/acknowledgements](https://github.com/stein2n
 | [docs/onot-parity.md](docs/onot-parity.md) | 置き換えレベル (Ack backend / onot CLI 互換 / 入出力パリティ / lockfile 直通) |
 | [docs/status.md](docs/status.md) | 実装進捗、チェックリスト |
 | [docs/architecture.md](docs/architecture.md) | パイプライン、データモデル |
-| [docs/decisions/](docs/decisions/) | ADR |
+| [docs/decisions/](docs/decisions/) | ADR (例: [006](docs/decisions/006-onot-yaml-config-and-presets.md) `onot.yaml` / preset) |
 
 ## Testing
 
 | 種別 | コマンド | 備考 |
 | --- | --- | --- |
 | ユニット・統合 | `npm test` | Vitest (SPDX ゴールデン、lockfile 直通、Ack スモーク) |
-| Doctor フィクスチャ | `npm run test:doctor` | ONOT-DOC-001…008 |
-| Lint | `npm run lint` | ESLint + `tsc6` |
+| Doctor フィクスチャ | `npm run test:doctor` | ONOT-DOC-001…010 |
+| Lint | `npm run lint` | ESLint + `tsc6` + Prettier |
 | ドキュメント | `npm run lint:docs` | `@s2j/docs-linter` |
 
 ## Development
@@ -148,9 +163,9 @@ Syft パイプラインでは [@s2j/acknowledgements](https://github.com/stein2n
 ### Project Structure
 
 * `src/` — CLI (`bin/`)、アダプタ、コア、レンダラー、API
-* `config/` — `onot.yaml.example` (`init` 同梱)
+* `config/` — `onot.yaml.example`、`presets/` (`init` / `sync:presets` 同梱)
 * `test/` — fixtures、ゴールデン、Ack 連携読み取りテスト
-* `scripts/` — `test-doctor.sh`、`apply-heading-tags.py`、license 同期
+* `scripts/` — `test-doctor.sh`、`sync-ack-onot-presets.mjs`(`npm run sync:presets`)、license 同期
 * `docs/` — 仕様 Markdown
 
 ### Setting Up Development Environment
@@ -167,6 +182,8 @@ Syft パイプラインでは [@s2j/acknowledgements](https://github.com/stein2n
    ```zsh
    npm install
    npm run lint
+   # 姉妹 s2j-acknowledgements を ../ に clone 済みなら preset テンプレートを同期:
+   npm run sync:presets
    npm test
    npm run test:doctor
    ```

@@ -40,7 +40,10 @@ describe("runGenerate (L0 lockfile)", () => {
     const outFile = join(await mkdtemp(join(tmpdir(), "s2j-oss-merge-")), "ACK.md");
     await runGenerate({
       input: join(fixtureDir, "minimal.composer.lock"),
-      inputs: [join(fixtureDir, "minimal.composer.lock"), join(fixtureDir, "minimal.package-lock.json")],
+      inputs: [
+        join(fixtureDir, "minimal.composer.lock"),
+        join(fixtureDir, "minimal.package-lock.json"),
+      ],
       format: "md",
       outFile,
       includeDev: false,

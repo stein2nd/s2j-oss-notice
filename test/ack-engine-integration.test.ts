@@ -10,12 +10,15 @@ const ackGenerate = join(ackRoot, "src/application/pipeline.ts");
  * Ack パイプラインが `pipeline.engine: "oss-notice"` を解釈する (姉妹リポジトリ E2E の読み取り検証)。
  */
 describe("Ack engine integration (sibling repo)", () => {
-  it.skipIf(!existsSync(ackGenerate))("ack pipeline sources dispatch oss-notice engine", async () => {
-    const source = await import("node:fs/promises").then((fs) =>
-      fs.readFile(ackGenerate, "utf8"),
-    );
-    expect(source).toContain('resolveNoticeEngine');
-    expect(source).toContain("runNoticeGenerate");
-    expect(source).toContain("oss-notice");
-  });
+  it.skipIf(!existsSync(ackGenerate))(
+    "ack pipeline sources dispatch oss-notice engine",
+    async () => {
+      const source = await import("node:fs/promises").then((fs) =>
+        fs.readFile(ackGenerate, "utf8"),
+      );
+      expect(source).toContain("resolveNoticeEngine");
+      expect(source).toContain("runNoticeGenerate");
+      expect(source).toContain("oss-notice");
+    },
+  );
 });

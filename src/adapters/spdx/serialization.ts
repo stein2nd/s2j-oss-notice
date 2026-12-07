@@ -7,7 +7,11 @@ export function detectSpdxSerialization(data: Buffer, path: string): SpdxSeriali
   const stripped = head.toString("utf8").trimStart();
   const lowered = head.toString("latin1").toLowerCase();
 
-  if (stripped.startsWith("<") || lowered.includes("<rdf:rdf") || lowered.includes("spdx.org/rdf")) {
+  if (
+    stripped.startsWith("<") ||
+    lowered.includes("<rdf:rdf") ||
+    lowered.includes("spdx.org/rdf")
+  ) {
     return "xml";
   }
   if (stripped.startsWith("{") || lowered.includes('"spdxversion"')) {

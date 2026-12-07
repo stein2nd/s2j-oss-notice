@@ -75,7 +75,8 @@ export async function runDoctorCommand(argv: string[]): Promise<number> {
     rows.push({
       name: "Ack pipeline scope",
       status: "OK",
-      detail: "ack.config.json present — run s2j-acknowledgements doctor (Syft/engine not checked here)",
+      detail:
+        "ack.config.json present — run s2j-acknowledgements doctor (Syft/engine not checked here)",
     });
   } else {
     rows.push({
@@ -99,9 +100,7 @@ export async function runDoctorCommand(argv: string[]): Promise<number> {
       try {
         parsed = parseYaml(text);
       } catch {
-        configRows = [
-          { name: "onot.yaml", status: "FAIL", detail: `invalid YAML: ${configPath}` },
-        ];
+        configRows = [{ name: "onot.yaml", status: "FAIL", detail: `invalid YAML: ${configPath}` }];
       }
       if (configRows.length === 0) {
         configRows = [
@@ -110,9 +109,7 @@ export async function runDoctorCommand(argv: string[]): Promise<number> {
         ];
       }
     } catch {
-      configRows = [
-        { name: "onot.yaml", status: "FAIL", detail: `not readable: ${configPath}` },
-      ];
+      configRows = [{ name: "onot.yaml", status: "FAIL", detail: `not readable: ${configPath}` }];
     }
     for (const row of configRows) {
       rows.push(row);

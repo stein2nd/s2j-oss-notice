@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { bundledCatalogEntryCount, bundledCatalogVersion, lookupBundledLicense } from "./catalog.js";
+import {
+  bundledCatalogEntryCount,
+  bundledCatalogVersion,
+  lookupBundledLicense,
+} from "./catalog.js";
 
 describe("SPDX bundled catalog (L1)", () => {
   it("vendors onot-scale license list", () => {

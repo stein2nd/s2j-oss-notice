@@ -23,6 +23,27 @@ describe("runInitCommand (G2)", () => {
     }
   });
 
+  it("writes preset-specific onot.yaml with --preset macos-app", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "s2j-init-preset-"));
+    try {
+      const code = await runInitCommand(["--cwd", dir, "--preset", "macos-app"]);
+      expect(code).toBe(0);
+      const text = await readFile(join(dir, "onot.yaml"), "utf8");
+      expect(text).toContain("Host preset: macos-app");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("returns 1 for unknown preset", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "s2j-init-bad-preset-"));
+    try {
+      expect(await runInitCommand(["--cwd", dir, "--preset", "android-app"])).toBe(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it("skips when file exists without --force", async () => {
     const dir = await mkdtemp(join(tmpdir(), "s2j-init-skip-"));
     try {

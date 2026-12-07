@@ -57,7 +57,10 @@ function mapPackage(pkg: ComposerLockPackage, warnings: string[]): PackageRecord
   };
 }
 
-export function parseComposerLock(doc: ComposerLock, options?: { dev?: boolean }): ParseComposerLockResult {
+export function parseComposerLock(
+  doc: ComposerLock,
+  options?: { dev?: boolean },
+): ParseComposerLockResult {
   const warnings: string[] = [];
   const includeDev = options?.dev ?? true;
   const raw: ComposerLockPackage[] = [...(doc.packages ?? [])];
