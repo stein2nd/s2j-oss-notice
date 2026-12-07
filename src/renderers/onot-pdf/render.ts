@@ -1,4 +1,5 @@
 import { TOOL_VERSION } from "../../compat/tool-version.js";
+import { copyrightNoticeLine } from "../onot-shared/offer-of-source.js";
 import type { ExtractedLicense, NoticeDocument } from "../../types/notice.js";
 import { onotFooterLines } from "../onot-shared/footer.js";
 import { buildLicenseBlocks, componentsRows } from "../onot-shared/licenses.js";
@@ -37,10 +38,12 @@ function buildStructuredLines(doc: NoticeDocument, extracted: ExtractedLicense[]
     "=".repeat(Math.min(doc.title.length, 72)),
     "",
     "This product includes open source software components listed below. The full license texts are reproduced in the Licenses section.",
-    "",
-    "Components",
-    "-".repeat(40),
   ];
+  const copyrightLine = copyrightNoticeLine(doc.company);
+  if (copyrightLine) {
+    lines.push("", copyrightLine);
+  }
+  lines.push("", "Components", "-".repeat(40));
 
   for (const pkg of componentsRows(doc)) {
     lines.push(`${pkg.name}  ${pkg.version}`);
@@ -61,7 +64,7 @@ function buildStructuredLines(doc: NoticeDocument, extracted: ExtractedLicense[]
     lines.push("");
   }
 
-  lines.push(...onotFooterLines());
+  lines.push(...onotFooterLines(doc.company));
   return lines;
 }
 

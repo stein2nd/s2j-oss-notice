@@ -40,7 +40,7 @@ s2j-oss-notice generate \
 | `-i` / `--input` | yes | SBOM パス |
 | `-f` / `--format` | no | デフォルト `md` |
 | `-o` / `--output` | yes (L1) | **ディレクトリのみ** ([ADR-002](./decisions/002-output-flags.md)) |
-| `--config` | no | `onot.yaml` (1.2.x `company:`) |
+| `--config` | no | `onot.yaml` (1.2.x `company:` → 著作権行、Offer of Source、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md)) |
 | `--online` | no | L3 |
 | `--json` / `-q` | no | L2 (onot 同等) |
 
@@ -68,22 +68,24 @@ s2j-oss-notice init
 s2j-oss-notice init --force -o ./onot.yaml
 ```
 
-`config/onot.yaml.example` をホストにコピーします。`ack.config.json` や venv は **作成しません** (`s2j-acknowledgements init --preset …`)。
+`config/onot.yaml.example` をホストにコピーします。`ack.config.json` や venv は **作成しません**。preset 別の `onot.yaml` コメントが欲しいときは **`s2j-acknowledgements init --preset …`**(Ack v0.2.0+、`oss-notice` で venv 不要) が正本です ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) フェーズ C で `init --preset` 予定)。
 
 ## `doctor` (スタンドアローン、G5) `{@cli:s-h007}`
 
 ```bash
 s2j-oss-notice doctor
 s2j-oss-notice doctor -i ./sbom.spdx.json
+s2j-oss-notice doctor --config ./onot.yaml
 ```
 
 | チェック | 内容 |
 | --- | --- |
 | Node.js | `>=22` (package `engines`) |
 | bundled カタログ | `licenses.json` から MIT 等を参照可能 |
+| `onot.yaml` | `--config` またはホスト直下の `./onot.yaml` があれば自動。`company:` 必須 (1.2.x) |
 | `-i` / `--input` | 読み取り可能かつ `detectInputKind` が `unknown` でない |
 
-exit `0` = すべて OK、`1` = いずれか FAIL。Syft / onot / Ack 設定は **検査しません** (姉妹 `doctor` が正本)。
+exit `0` = すべて OK、`1` = いずれか FAIL。Syft / onot pip / Ack 設定は **検査しません** (姉妹 `doctor` が正本)。
 
 ## Exit code (L2以降 onot 整合) `{@cli:s-h008}`
 

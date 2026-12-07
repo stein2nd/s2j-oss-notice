@@ -10,11 +10,15 @@ export type PackageRecord = {
   description: string | null;
 };
 
+import type { OnotCompanyConfig } from "../adapters/onot-config.js";
+
 export type NoticeDocument = {
   title: string;
   generatedAt: string;
   packages: PackageRecord[];
   warnings: string[];
+  /** From `onot.yaml` `company:` (onot 1.2.x). Drives copyright line and Offer of Source. */
+  company: OnotCompanyConfig | null;
 };
 
 export type ExtractedLicense = {

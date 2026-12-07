@@ -1,6 +1,6 @@
 {
   "name": "@s2j/oss-notice",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "OSS Notice (SPDX/L1, Ack backend) and lockfile-to-Acknowledgements (L0 standalone) for Composer, npm, pnpm, and yarn.",
   "type": "module",
   "author": "Koutarou ISHIKAWA",

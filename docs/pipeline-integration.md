@@ -26,7 +26,9 @@ Notice エンジンは **`onot`** または **`oss-notice`** ([ADR-001](./decisi
 | `onot` | `{venv}/bin/onot generate …` (現行) |
 | `oss-notice` | `s2j-oss-notice generate …` (onot 互換 argv) |
 
-移行期デフォルトはホスト側ポリシーです。S2J 最終形は **`oss-notice` をデフォルト** とします。
+移行期デフォルトはホスト側ポリシーです。S2J 最終形は **`oss-notice` をデフォルト** とします (姉妹 [**Ack v0.2.0**](https://github.com/stein2nd/s2j-acknowledgements) 以降、全 preset の `defaults.json` に `engine: oss-notice`、`init` で venv スキップ)。
+
+**`android-app` preset** は姉妹側 **未実装 (Backlog)**。oss-notice だけ先行して preset を足さない ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md))。
 
 ## コマンド形 (L1) `{@pipeline-integration:s-h003}`
 

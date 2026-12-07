@@ -68,6 +68,7 @@ Output Renderer (onot-markdown / html / text / …)
 | `title` | OSS Notice 見出し (`OSS Notice for …`) |
 | `generatedAt` | `ISO 8601` (UTC 推奨) |
 | `packages` | 重複排除後 |
+| `company` | `onot.yaml` の `company:`(著作権行、Offer of Source。[ADR-006](./decisions/006-onot-yaml-config-and-presets.md)) |
 | `warnings` | 非致命 |
 
 ## ライセンス全文の扱い `{@architecture:s-license}`

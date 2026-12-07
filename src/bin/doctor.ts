@@ -6,7 +6,10 @@ import { fileURLToPath } from "node:url";
 import { Command } from "commander";
 
 import { detectInputKind } from "../adapters/detect-input.js";
+import { inspectOnotConfig, type OnotConfigInspectRow } from "../adapters/onot-config.js";
 import { lookupBundledLicenseText } from "../license/catalog.js";
+import { parse as parseYaml } from "yaml";
+import { readFile } from "node:fs/promises";
 
 const require = createRequire(import.meta.url);
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -29,11 +32,12 @@ export async function runDoctorCommand(argv: string[]): Promise<number> {
   const program = new Command();
   program
     .option("-i, --input <path>", "validate input file readability and detectable format")
+    .option("--config <path>", "validate onot.yaml (default: ./onot.yaml when present)")
     .option("--cwd <dir>", "host directory for ack.config.json detection")
     .option("-q, --quiet", "print only failures");
 
   program.parse(argv, { from: "user" });
-  const opts = program.opts<{ input?: string; quiet?: boolean; cwd?: string }>();
+  const opts = program.opts<{ input?: string; config?: string; quiet?: boolean; cwd?: string }>();
 
   const hostRoot = resolve(opts.cwd ?? process.cwd());
   const rows: DoctorRow[] = [];
@@ -79,6 +83,43 @@ export async function runDoctorCommand(argv: string[]): Promise<number> {
       status: "OK",
       detail: "standalone (no ack.config.json); see docs/decisions/004-doctor-and-init-scope.md",
     });
+  }
+
+  const configPath = opts.config
+    ? resolve(hostRoot, opts.config)
+    : existsSync(join(hostRoot, "onot.yaml"))
+      ? join(hostRoot, "onot.yaml")
+      : undefined;
+
+  if (configPath) {
+    let configRows: OnotConfigInspectRow[] = [];
+    try {
+      const text = await readFile(configPath, "utf8");
+      let parsed: unknown;
+      try {
+        parsed = parseYaml(text);
+      } catch {
+        configRows = [
+          { name: "onot.yaml", status: "FAIL", detail: `invalid YAML: ${configPath}` },
+        ];
+      }
+      if (configRows.length === 0) {
+        configRows = [
+          { name: "onot.yaml", status: "OK", detail: `readable: ${configPath}` },
+          ...inspectOnotConfig(parsed),
+        ];
+      }
+    } catch {
+      configRows = [
+        { name: "onot.yaml", status: "FAIL", detail: `not readable: ${configPath}` },
+      ];
+    }
+    for (const row of configRows) {
+      rows.push(row);
+      if (row.status === "FAIL") {
+        failed = true;
+      }
+    }
   }
 
   if (opts.input) {

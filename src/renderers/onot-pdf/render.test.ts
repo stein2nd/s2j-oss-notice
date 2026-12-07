@@ -24,6 +24,7 @@ describe("renderOnotPdf", () => {
       generatedAt: "2026-01-01T00:00:00.000Z",
       packages: manyPackages(80),
       warnings: [],
+      company: null,
     };
     const pdf = renderOnotPdf(doc, []);
     const text = new TextDecoder().decode(pdf);

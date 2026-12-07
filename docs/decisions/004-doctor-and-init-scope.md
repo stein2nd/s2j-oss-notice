@@ -7,7 +7,7 @@
 
 | ゲート | 本パッケージ | 姉妹 `@s2j/acknowledgements` |
 | --- | --- | --- |
-| **G2** `onot.yaml` 生成 | **`init`**: `config/onot.yaml.example` をホストにコピーのみ | **`init` 正本**: preset、`ack.config.json`、venv、onot pip |
+| **G2** `onot.yaml` 生成 | **`init`**: `config/onot.yaml.example` をホストにコピーのみ | **`init` 正本**: preset、`ack.config.json`。**Ack v0.2.0+** + `engine: oss-notice` なら **venv スキップ** |
 | **G5** `doctor` 重複回避 | **Notice エンジン単体**: Node、bundled カタログ、任意 `-i` | **パイプライン正本**: Syft、Feluda、`pipeline.engine`、Ack 設定 |
 
 ## `init` (G2) `{@004-doctor-and-init-scope:s-h002}`
@@ -29,7 +29,8 @@ s2j-oss-notice init --force      # overwrite
 | Node.js | はい | はい |
 | bundled `licenses.json` | はい | いいえ |
 | 任意 `-i` 形式 sniff | はい | いいえ |
-| Syft / Feluda / venv / onot | **いいえ** | はい |
+| **`onot.yaml` / `company:`** (1.2.x) | はい ([ADR-006](./006-onot-yaml-config-and-presets.md) フェーズ B) | いいえ |
+| Syft / Feluda / venv / onot pip | **いいえ** | はい (`oss-notice` 時は onot 行なし) |
 | `engine: oss-notice` バイナリ | **いいえ** | はい |
 
 ## 理由 `{@004-doctor-and-init-scope:s-h004}`

@@ -5,9 +5,11 @@ import { normalizePackages } from "./normalizer.js";
 
 export function buildNoticeDocument(
   spdx: SbomParseResult,
-  _config: OnotConfig | null,
+  config: OnotConfig | null,
 ): NoticeDocument {
-  const productName = spdx.documentName;
+  const fromSbom = spdx.documentName?.trim();
+  const fromConfig = config?.company?.organization?.trim();
+  const productName = fromSbom || fromConfig || "this product";
   const title = `OSS Notice for ${productName}`;
   const generatedAt = new Date().toISOString();
 
@@ -16,5 +18,6 @@ export function buildNoticeDocument(
     generatedAt,
     packages: normalizePackages(spdx.packages),
     warnings: [...spdx.warnings],
+    company: config?.company ?? null,
   };
 }

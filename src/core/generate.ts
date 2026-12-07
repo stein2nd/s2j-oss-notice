@@ -139,8 +139,9 @@ async function generateFromLockfile(options: GenerateNoticeOptions): Promise<Gen
 
   const devOpts = { dev: options.includeDev ?? false };
   const parsed = await loadLockfilesFromPaths(inputs, devOpts);
+  const config = await loadOnotConfig(options.configPath);
 
-  const notice = buildNoticeFromLockfile(parsed);
+  const notice = buildNoticeFromLockfile(parsed, config);
   let resolveWarnings: string[] = [];
   let extracted = undefined;
 

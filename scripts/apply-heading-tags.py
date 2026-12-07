@@ -36,6 +36,7 @@ TARGETS = [
     "docs/decisions/003-canonical-sources.md",
     "docs/decisions/004-doctor-and-init-scope.md",
     "docs/decisions/005-npm-release-l0-standalone.md",
+    "docs/decisions/006-onot-yaml-config-and-presets.md",
 ]
 
 

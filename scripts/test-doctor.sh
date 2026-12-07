@@ -85,5 +85,11 @@ assert_contains "${OUTPUT}" "wrote"
 test -s "${L0_OUT}"
 pass_test "ONOT-DOC-008"
 
+log_test "ONOT-DOC-009"
+run_cli doctor --config "${ROOT_DIR}/test/fixtures/onot.yaml"
+assert_exit_code "${STATUS}" 0
+assert_contains "${OUTPUT}" "onot.yaml company"
+pass_test "ONOT-DOC-009"
+
 echo ""
 echo "All doctor / local quality checks passed."

@@ -22,7 +22,7 @@ onot README 基準です。✓ は L3目標です。
 | 入力 | lockfile | L0追加経路 | L0 |
 | 出力 | Markdown | `OSS_Notice_*.md` | L1 |
 | 出力 | HTML / Text / PDF | 対応予定 | L2/L3 |
-| 設定 | `onot.yaml` | 読み取り互換 | L1 |
+| 設定 | `onot.yaml` | 読み取り互換 (`company:` → 本文、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md)) | L1 |
 | exit code | 0–4 | 同一意味 ([cli.md](./cli.md)) | L2 |
 | UI / sidecar | あり | **非対象** | — |
 
