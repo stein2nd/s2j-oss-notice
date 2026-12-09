@@ -1,6 +1,8 @@
 # S2J OSS Notice
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+[![Vite](https://img.shields.io/badge/vite-8.4-blue.svg)](https://vite.dev)
+[![Rolldown](https://img.shields.io/badge/rolldown-1.4-blue.svg)](https://rolldown.rs/)
 [![Node.js](https://img.shields.io/badge/Node.js-22+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
@@ -71,7 +73,7 @@ npx s2j-oss-notice generate \
 ```zsh
 npx s2j-oss-notice init --preset macos-app   # ios-app | wordpress | dir (dir は shared テンプレート)
 # または npx s2j-oss-notice init             # デフォルト = Ack presets/shared と同一
-npx s2j-oss-notice doctor                    # 任意: onot.yaml / カタログ（./onot.yaml があれば自動検証）
+npx s2j-oss-notice doctor                    # 任意: onot.yaml / カタログ (./onot.yaml があれば自動検証)
 npx s2j-oss-notice generate \
   -i ./sbom.spdx.json \
   -f md \

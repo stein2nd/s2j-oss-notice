@@ -1,6 +1,6 @@
 ## 背景
 
-[S2J OSS Notice ADR-006](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/006-onot-yaml-config-and-presets.md) フェーズ C で、姉妹 `@s2j/oss-notice` が `init --preset` から **本リポジトリの `presets/**/onot.yaml.example` と同期したテンプレート** を配布します（oss-notice 側は C1 実装済）。
+[S2J OSS Notice ADR-006](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/006-onot-yaml-config-and-presets.md) フェーズ C で、姉妹 `@s2j/oss-notice` が `init --preset` から **本リポジトリの `presets/**/onot.yaml.example` と同期したテンプレート** を配布します (oss-notice 側は C1 実装済)。
 
 正本は [presets.md](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/presets.md) § パッケージレイアウト のとおり、`init` が未存在時のみ `onot.yaml` にコピーします。
 
@@ -14,11 +14,11 @@
 
 3. **`android-app`** は本 issue では追加しない (Backlog 先行)
 
-4. **同期契約** を presets.md に1段落（姉妹正本 → oss-notice は `npm run sync:presets` + **手動コミット**、`prepack` 自動同期はしない）
+4. **同期契約** を presets.md に1段落 (姉妹正本 → oss-notice は `npm run sync:presets` + **手動コミット**、`prepack` 自動同期はしない)
 
 ## 受け入れ条件
 
-* [ ] CLI 4 ID（`macos-app` | `ios-app` | `wordpress` | `dir`）用 example + `presets/shared` がホスト向けコメントを持つ（`dir` は shared 由来）
+* [ ] CLI 4 ID (`macos-app` | `ios-app` | `wordpress` | `dir`) 用 example + `presets/shared` がホスト向けコメントを持つ (`dir` は shared 由来)
 * [ ] example が `sktelecom/onot` リンクのみに依存しない
 * [ ] パス変更時は CHANGELOG に破壊的変更として記載
 

@@ -1,6 +1,6 @@
 # [アーカイブ] 008— Epic ADR-006フェーズ C/D
 
-> **正本 (昇格済 2026-12-07):** [ADR-006](../decisions/006-onot-yaml-config-and-presets.md)（用語・テンプレート解決・Epic/CI・フェーズ D チェックリスト）、[issues/006-phase-c.md](../issues/006-phase-c.md)、[pipeline-integration.md](../pipeline-integration.md) § C1、[cli.md](../cli.md) § `init`。
+> **正本 (昇格済 2026-12-07):** [ADR-006](../decisions/006-onot-yaml-config-and-presets.md) (用語、テンプレート解決、Epic/CI、フェーズ D チェックリスト)、[issues/006-phase-c.md](../issues/006-phase-c.md)、[pipeline-integration.md](../pipeline-integration.md) § C1、[cli.md](../cli.md) § `init`。
 
 # 008— Epic ADR-006フェーズ C/D (onot.yaml preset、Android 待ち)
 

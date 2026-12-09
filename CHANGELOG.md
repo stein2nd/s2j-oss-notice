@@ -4,6 +4,13 @@
 
 ## [unreleased]
 
+## [0.0.4] 2026-12-09
+
+### Changed
+
+* 開発依存 — Vite **8.4** (Rolldown ビルド)、Vitest、ESLint / Prettier / `typescript-eslint`、`@s2j/docs-linter` 等を更新 (`package.json` / lockfile)
+* [README.md](README.md) — Vite / Rolldown バッジを追加
+
 ## [0.0.3] 2026-12-07
 
 ### Fixed
@@ -45,7 +52,8 @@
 
 開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Ack 連携仕様・テスト。
 
-[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.3...HEAD
+[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.4...HEAD
+[0.0.4]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.4
 [0.0.3]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.3
 [0.0.2]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.2
 [0.0.1]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.1
