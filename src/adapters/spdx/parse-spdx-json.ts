@@ -2,17 +2,11 @@ import { readFile } from "node:fs/promises";
 
 import type { SbomParseResult } from "../sbom-types.js";
 import type { ExtractedLicense, PackageRecord } from "../../types/notice.js";
+import { resolveDescribesPackageName } from "./describes-package.js";
+import { formatSpdxCopyrightText, pickSpdxPackageLicense } from "./license-fields.js";
 import type { SpdxDocument, SpdxPackage } from "./types.js";
 
 export type ParseSpdxResult = SbomParseResult;
-
-function pickLicense(pkg: SpdxPackage): string | null {
-  const raw = (pkg.licenseConcluded ?? pkg.licenseDeclared ?? "").trim();
-  if (!raw || raw === "NOASSERTION" || raw === "NONE") {
-    return null;
-  }
-  return raw;
-}
 
 function mapPackage(pkg: SpdxPackage, warnings: string[]): PackageRecord | null {
   const name = pkg.name?.trim();
@@ -31,9 +25,9 @@ function mapPackage(pkg: SpdxPackage, warnings: string[]): PackageRecord | null 
     name,
     version,
     ecosystem: "spdx",
-    licenseSpdx: pickLicense(pkg),
+    licenseSpdx: pickSpdxPackageLicense(pkg),
     licenseText: null,
-    copyright: pkg.copyrightText?.trim() || null,
+    copyright: formatSpdxCopyrightText(pkg.copyrightText),
     homepage: pkg.homepage?.trim() || null,
     repository,
     description: pkg.description?.trim() || null,
@@ -63,8 +57,9 @@ export function parseSpdxDocument(doc: SpdxDocument): ParseSpdxResult {
     }));
 
   const documentName = doc.name?.trim() || "unknown-product";
+  const describesPackageName = resolveDescribesPackageName(doc);
 
-  return { documentName, packages, extractedLicenses, warnings };
+  return { documentName, describesPackageName, packages, extractedLicenses, warnings };
 }
 
 export async function loadSpdxJsonFromFile(path: string): Promise<ParseSpdxResult> {

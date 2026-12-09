@@ -4,6 +4,18 @@
 
 ## [unreleased]
 
+## [0.0.5] 2026-12-09
+
+### Fixed
+
+* L1Notice — SPDX で `licenseConcluded: NOASSERTION` でも `licenseDeclared` を Components / Licenses に反映; `copyrightText` の `NOASSERTION` は表で空欄
+* 見出し製品名 — `host-sbom` 等のプレースホルダ時は SPDX `DESCRIBES` パッケージ → `company.organization` ([`notice-product-name.ts`](src/core/notice-product-name.ts))
+* Markdown — `_Generated: yyyy-mm-dd_`、Offer of Source を onot 同等の文言 + 節末 `Copyright {year} {holder}`
+
+### Docs
+
+* [ADR-006](docs/decisions/006-onot-yaml-config-and-presets.md) / [architecture.md](docs/architecture.md) / [onot-parity.md](docs/onot-parity.md) / [api.md](docs/api.md) — 上記に同期
+
 ## [0.0.4] 2026-12-09
 
 ### Changed
@@ -52,7 +64,8 @@
 
 開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Ack 連携仕様・テスト。
 
-[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.4...HEAD
+[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.5...HEAD
+[0.0.5]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.5
 [0.0.4]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.4
 [0.0.3]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.3
 [0.0.2]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.2

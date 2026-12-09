@@ -88,6 +88,9 @@
 * [x] `OSS_Notice_*.md` ファイル名 ([renderers/onot-markdown/](../src/renderers/onot-markdown/))
 * [x] `onot-markdown` レンダラー + fixture テスト
 * [x] SBOM 内 `hasExtractedLicensingInfos` の利用
+* [x] SPDX `licenseDeclared` fallback (`licenseConcluded` が `NOASSERTION` 等)
+* [x] SPDX `DESCRIBES` → 見出し製品名 (Ack `host-sbom` SBOM)
+* [x] Markdown `_Generated:` / Offer of Source (onot 文言 + 節末 Copyright)
 * [x] オフライン license 全文 (onot `licenses.json` 同梱、`npm run licenses:sync`)
 * [x] ゴールデン onot diff (`test/golden-slice.test.ts`、正規化比較、CI)
 * [x] Ack パイプライン argv スモーク (`test/ack-pipeline-smoke.test.ts`)
@@ -253,6 +256,7 @@
 * **L2** — 複数 `-f`、`html` / `text`、exit code、契約テスト
 * **L3 (第一段)** — CycloneDX JSON、`--online`、`-f pdf` 最小
 * **ADR-006 (0.0.2)** — `company:` 本文反映、`doctor` `onot.yaml`、`init --preset` + C1、テンプレート解決の厳格化 ([CHANGELOG.md](../CHANGELOG.md))
+* **L1Notice パリティ (unreleased)** — SPDX Declared fallback、`DESCRIBES` 製品名、`_Generated:` / Offer 文言 ([CHANGELOG.md](../CHANGELOG.md) `[unreleased]`)
 
 ---
 

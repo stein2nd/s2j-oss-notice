@@ -22,9 +22,10 @@ Clean Architecture の厳密なレイヤー分離は、採用しません。
 | --- | --- |
 | `name` | `packages[].name` / external ref |
 | `version` | `packages[].versionInfo` |
-| `licenseSpdx` | `licenseDeclared` / `licenseConcluded` |
+| `licenseSpdx` | [`pickSpdxPackageLicense`](../src/adapters/spdx/license-fields.ts): `licenseConcluded` → `licenseDeclared` の順。**`NOASSERTION` / `NONE` はスキップ** (Concluded のみ NOASSERTION でも Declared を採用) |
+| `copyright` | `packages[].copyrightText`。**`NOASSERTION` / `NONE` は空** (表では空セル) |
 
-詳細マッピングは、実装フェーズの ADR とします。
+`OSS Notice for …` の製品名: SBOM 文書名 (プレースホルダ除く) → SPDX `DESCRIBES` → `onot.yaml` `company.organization` ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) § 見出し、[`notice-product-name.ts`](../src/core/notice-product-name.ts))。
 
 ## 処理パイプライン `{@architecture:s-h003}`
 
@@ -65,8 +66,8 @@ Output Renderer (onot-markdown / html / text / …)
 
 | フィールド | 説明 |
 | --- | --- |
-| `title` | OSS Notice 見出し (`OSS Notice for …`) |
-| `generatedAt` | `ISO 8601` (UTC 推奨) |
+| `title` | OSS Notice 見出し (`OSS Notice for …`、製品名は ADR-006§ 見出し) |
+| `generatedAt` | `ISO 8601` (UTC 推奨)。Markdown では `_Generated: yyyy-mm-dd_` として見出し直後に出力 |
 | `packages` | 重複排除後 |
 | `company` | `onot.yaml` の `company:`(著作権行、Offer of Source。[ADR-006](./decisions/006-onot-yaml-config-and-presets.md)) |
 | `warnings` | 非致命 |

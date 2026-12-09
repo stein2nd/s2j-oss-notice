@@ -1,4 +1,11 @@
+export type SpdxRelationship = {
+  spdxElementId?: string;
+  relatedSpdxElement?: string;
+  relationshipType?: string;
+};
+
 export type SpdxPackage = {
+  SPDXID?: string;
   name?: string;
   versionInfo?: string;
   licenseConcluded?: string;
@@ -20,5 +27,6 @@ export type SpdxDocument = {
   spdxVersion?: string;
   name?: string;
   packages?: SpdxPackage[];
+  relationships?: SpdxRelationship[];
   hasExtractedLicensingInfos?: SpdxExtractedLicensingInfo[];
 };

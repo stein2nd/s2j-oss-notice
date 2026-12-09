@@ -7,13 +7,25 @@ function escapeTableCell(value: string): string {
   return value.replace(/\|/g, "\\|");
 }
 
+function formatGeneratedLine(generatedAt: string): string {
+  const day = generatedAt.slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+    return `_Generated: ${day}_`;
+  }
+  const parsed = new Date(generatedAt);
+  if (!Number.isNaN(parsed.getTime())) {
+    return `_Generated: ${parsed.toISOString().slice(0, 10)}_`;
+  }
+  return `_Generated: ${generatedAt}_`;
+}
+
 function componentsTable(doc: NoticeDocument): string {
   const lines = [
     "| Name | Version | License | Copyright |",
     "|---|---|---|---|",
     ...componentsRows(doc).map((pkg) => {
       const license = pkg.licenseSpdx ?? "(unknown)";
-      const copyright = pkg.copyright ?? "";
+      const copyright = pkg.copyright?.trim() ?? "";
       return `| ${escapeTableCell(pkg.name)} | ${escapeTableCell(pkg.version)} | ${escapeTableCell(license)} | ${escapeTableCell(copyright)} |`;
     }),
   ];
@@ -59,6 +71,8 @@ export function renderOnotMarkdown(
 
   const parts = [
     `# ${doc.title}`,
+    "",
+    formatGeneratedLine(doc.generatedAt),
     "",
     ...intro,
     "",

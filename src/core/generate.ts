@@ -14,6 +14,7 @@ import { resolveExtractedLicenses } from "../license/resolve-licenses.js";
 import { renderAcknowledgementsMarkdown } from "../renderers/acknowledgements-markdown/render.js";
 import { outputFilename } from "../renderers/onot-markdown/output-filename.js";
 import { buildNoticeDocument } from "./build-notice.js";
+import { resolveNoticeProductName } from "./notice-product-name.js";
 import { buildNoticeFromLockfile } from "./build-notice-lockfile.js";
 import { exitCodeForLicenseStrict, LicenseResolveError } from "./errors.js";
 import { renderOnotFormat } from "./render-onot.js";
@@ -107,7 +108,7 @@ async function generateFromSbom(
   exitCodeForLicenseStrict(warnings, options.strict ?? false);
 
   return {
-    product: sbom.documentName,
+    product: resolveNoticeProductName(sbom, config),
     content: primaryContent,
     outputDir: options.outputDir,
     outputPath: written[0]?.path,

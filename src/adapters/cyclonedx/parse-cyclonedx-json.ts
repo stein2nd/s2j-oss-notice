@@ -123,6 +123,7 @@ export function parseCycloneDxDocument(doc: CycloneDxBom): SbomParseResult {
 
   return {
     documentName,
+    describesPackageName: null,
     packages,
     extractedLicenses: [...refs.values()],
     warnings,

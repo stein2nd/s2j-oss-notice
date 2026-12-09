@@ -27,5 +27,7 @@ describe("buildNoticeDocument + config", () => {
     expect(content).toContain("Copyright © 2026 S2J");
     expect(content).toContain("https://example.com/src");
     expect(content).toContain("oss@example.com");
+    expect(content).toContain("Copyright 2026 S2J");
+    expect(content).toMatch(/_Generated: \d{4}-\d{2}-\d{2}_/);
   });
 });

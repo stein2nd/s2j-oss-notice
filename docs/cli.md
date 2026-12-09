@@ -40,7 +40,7 @@ s2j-oss-notice generate \
 | `-i` / `--input` | yes | SBOM パス |
 | `-f` / `--format` | no | デフォルト `md` |
 | `-o` / `--output` | yes (L1) | **ディレクトリのみ** ([ADR-002](./decisions/002-output-flags.md)) |
-| `--config` | no | `onot.yaml` (1.2.x `company:` → 著作権行、Offer of Source、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md)) |
+| `--config` | no | `onot.yaml` (1.2.x `company:` → 本文の著作権行、Offer of Source、見出し fallback、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md)) |
 | `--online` | no | L3 |
 | `--json` / `-q` | no | L2 (onot 同等) |
 

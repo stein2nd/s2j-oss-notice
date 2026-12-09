@@ -99,7 +99,7 @@ type GenerateNoticeResult = {
 
 | フィールド | 説明 |
 | --- | --- |
-| `product` | SBOM / lock の文書名 |
+| `product` | 解決済み製品名 (L1SBOM: [ADR-006](./decisions/006-onot-yaml-config-and-presets.md) § 見出しと同順。生の `documentName` とは限らない) |
 | `content` | 主成果物のテキスト (`stdout` または最初のテキスト出力) |
 | `outputPath` | 先頭の書き込み先 |
 | `written` | CLI `--json` と同型の一覧。L2向け |
