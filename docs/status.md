@@ -57,7 +57,7 @@
 
 **L1完了定義 (npm v1.0.0想定):** **L1チェックリストは100%**。**Ack 連携** は姉妹側で実装済み (姉妹リポジトリへのマージ PR のみ任意)。
 
-**プロダクトゴール (L3):** チェックリスト **61項目中61項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
+**プロダクトゴール (L3):** チェックリスト **64項目中64項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
 
 **横断 (ADR-006Epic):** フェーズ A – C 完了 (2026-12-07)。フェーズ D は [§Epic トラッキング](#status-s-status-adr006-epic)(100% 分母外)。
 
