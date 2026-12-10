@@ -54,3 +54,11 @@ s2j-oss-notice generate -i {workDir}/sbom.spdx.json -f md --config {onotConfigPa
 [s2j-acknowledgements `pipeline.md`](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/pipeline.md) に **`pipeline.engine: "oss-notice"`** と実行ファイル解決を記載済み。実装は `src/application/notice-generate.ts` / `oss-notice.ts`。
 
 E2E: 姉妹の `notice-engine.test.ts`、本リポジトリの `test/ack-engine-integration.test.ts` と `test/ack-pipeline-smoke.test.ts`。
+
+## ホスト実運用 (参考) `{@pipeline-integration:s-h006}`
+
+| ホスト | preset / engine | 確認 |
+| --- | --- | --- |
+| [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) | `macos-app`、`pipeline.engine: oss-notice`、`onot.yaml` | **2026-12-10** — `ACKNOWLEDGEMENTS.md` が onot 版と意味的同等 (製品名 `S2J Cozy Brew`、GPL Licenses、`_Generated:`、Offer / `company:`)。本 CLI **0.0.5** ([status.md](./status.md)) |
+
+Swift 依存など SBOM に SPDX がない行は License 列が空または `(unknown)` のまま (onot と同系)。
