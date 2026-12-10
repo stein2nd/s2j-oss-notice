@@ -15,6 +15,7 @@
 ### Docs
 
 * [ADR-006](docs/decisions/006-onot-yaml-config-and-presets.md) / [architecture.md](docs/architecture.md) / [onot-parity.md](docs/onot-parity.md) / [api.md](docs/api.md) — 上記に同期
+* [status.md](docs/status.md) / [pipeline-integration.md](docs/pipeline-integration.md) / [specs.md](docs/specs.md) — Cozy Brew `macos-app` 実運用確認 (2026-12-10)
 
 ## [0.0.4] 2026-12-09
 
