@@ -6,7 +6,7 @@
 
 | 接頭辞 | 例 | 用途 |
 | --- | --- | --- |
-| `docs_mod/NNN-*.md` | 昇格例: [docs/archive/007](../docs/archive/007-init-preset-phase-c.md)、[008](../docs/archive/008-epic-adr006-phase-cd.md) | 草案 (昇格後は **`docs/archive/`** へ) |
+| `docs_mod/NNN-*.md` | 昇格例: [docs/archive/007](../docs/archive/007-init-preset-phase-c.md)、[008](../docs/archive/008-epic-adr006-phase-cd.md) | 草案 (昇格後は **`docs/archive/`** に) |
 | `ONOT-DOC-NNN` | `scripts/test-doctor.sh` | CLI 品質ゲート (npm `test:doctor`) |
 | `ADR-NNN` | [docs/decisions/](../docs/decisions/) | 採用済み設計決定 |
 
