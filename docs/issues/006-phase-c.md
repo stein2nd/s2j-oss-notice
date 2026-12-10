@@ -16,6 +16,7 @@
 * [x] デフォルト `init` → `onot.yaml.example` = `shared` 複製
 * [x] `test:doctor` (010含む)
 * [x] ADR-006 (C1記載)、README / cli.md
+* [x] ホスト — Cozy Brew `macos-app` + `engine: oss-notice` (2026-12-10、v0.0.5)
 
 ---
 
