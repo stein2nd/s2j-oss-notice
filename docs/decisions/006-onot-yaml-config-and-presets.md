@@ -68,7 +68,7 @@
 
 | 順 | 入力 | 備考 |
 | --- | --- | --- |
-| 1 | SBOM `documentName` | **優先**。ただし `host-sbom` / `unknown-product` 等の **プレースホルダ** は次へ |
+| 1 | SBOM `documentName` | **優先**。ただし `host-sbom` / `unknown-product` 等の **プレースホルダ** は次に |
 | 2 | SPDX **`DESCRIBES`** 関係のパッケージ名 | Ack 系 SBOM で Marketing 名が載る典型経路 ([`describes-package.ts`](../../src/adapters/spdx/describes-package.ts)) |
 | 3 | `company.organization` | YAML fallback |
 | 4 | (未解決) | プレースホルダ `documentName`、または `this product` |
