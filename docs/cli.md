@@ -75,7 +75,7 @@ s2j-oss-notice init --force -o ./onot.yaml
 | `--preset macos-app \| ios-app \| wordpress \| dir` | `config/presets/…` (Ack とバイト同期、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md) C1) |
 | `--preset dir` | `config/presets/shared/onot.yaml.example` のみ (`dir/` ディレクトリはない) |
 
-`macos-app` / `ios-app` / `wordpress` は **専用ファイルのみ**(`shared` へフォールバックしない)。欠落時は exit **2**。
+`macos-app` / `ios-app` / `wordpress` は **専用ファイルのみ** (`shared` にフォールバックしない)。欠落時は exit **2**。
 
 `ack.config.json` や venv は **作成しません**。フルパイプラインは **`s2j-acknowledgements init --preset …`** です。Ack 済みの `onot.yaml` があるホストで **`s2j-oss-notice init --force` は非推奨** (preset コメントが失われる)。本 CLI は既存時は警告してスキップする。
 
