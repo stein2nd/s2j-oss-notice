@@ -2,9 +2,9 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-07 |
+| 最終更新 | 2026-12-10 |
 | 仕様版 (正本) | [specs.md](specs.md) → **1.0.0-spec** |
-| npm パッケージ | `@s2j/oss-notice` **0.0.2** ([package.json](../package.json)) |
+| npm パッケージ | `@s2j/oss-notice` **0.0.5** ([package.json](../package.json)) |
 | onot 比較ピン | [test/onot-version.txt](../test/onot-version.txt) → **1.2.0** |
 
 ---
@@ -46,18 +46,20 @@
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (100%) |
 | --- | --- | --- | --- |
 | 仕様 (`docs/`) | 実装済み | 100 | [§仕様・ドキュメント](#status-spec-docs) (7/7) |
-| **L1** Ack backend (P0) | 実装済み | 100 | [§L1](#status-l1) (11/11) |
+| **L1** Ack backend (P0) | 実装済み | 100 | [§L1](#status-s-status-l1) (14/14) |
 | **L2** onot CLI 互換 (P1) | 実装済み | 100 | [§L2](#status-l2) (8/8) |
 | **L3** 入出力パリティ (P2) | 実装済み | 100 | [§L3](#status-l3) (7/7) |
 | **L0** lockfile 直通 (P1) | 実装済み | 100 | [§L0](#status-l0) (8/8) |
 | TypeScript API | 実装済み | 100 | [§API](#status-api) (4/4) |
 | テスト・ローカル品質 | 実装済み | 100 | [§品質](#status-quality) (9/9) |
-| Ack パイプライン統合 | 実装済み | 100 | [§Ack 連携](#status-ack) (4/4) |
+| Ack パイプライン統合 | 実装済み | 100 | [§Ack 連携](#status-s-status-ack) (5/5) |
 | CLI `doctor` (スタンドアローン) | 実装済み | 100 | [§doctor](#status-doctor) (2/2) |
 
 **L1完了定義 (npm v1.0.0想定):** **L1チェックリストは100%**。**Ack 連携** は姉妹側で実装済み (姉妹リポジトリへのマージ PR のみ任意)。
 
-**プロダクトゴール (L3):** チェックリスト **64項目中64項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
+**プロダクトゴール (L3):** チェックリスト **65項目中65項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
+
+**ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml` — **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Ack 連携](#status-s-status-ack))。
 
 **横断 (ADR-006Epic):** フェーズ A – C 完了 (2026-12-07)。フェーズ D は [§Epic トラッキング](#status-s-status-adr006-epic)(100% 分母外)。
 
@@ -162,6 +164,7 @@
 * [x] 本リポジトリの統合仕様 ([pipeline-integration.md](pipeline-integration.md))
 * [x] [`s2j-acknowledgements` `pipeline.md`](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/pipeline.md) 更新 (`engine` 節・`oss-notice` コマンド形)
 * [x] Ack 側 `pipeline.engine: "oss-notice"` 実装と E2E (`notice-generate.ts`、姉妹 `notice-engine.test.ts`)
+* [x] ホスト実運用 — Cozy Brew `macos-app` + `oss-notice` (製品名、GPL Licenses、`_Generated:`、Offer / `company:`、**@0.0.5**、2026-12-10)
 
 ### CLI `doctor` (スタンドアローン) `{@status:s-status-doctor}`
 
@@ -178,7 +181,8 @@
 | --- | --- |
 | フェーズ A/B/C (oss-notice) | 完了 |
 | 姉妹 Ack #2 (preset コメント、`presets.md` C1段落) | 完了 (2026-12-07) |
-| `sync:presets` + parity / `test:doctor` | ローカル検証済 |
+| `sync:presets` + parity / `test:doctor` | CI + ローカル検証済 |
+| Cozy Brew `macos-app` パイプライン | **ホストで確認済** (2026-12-10、npm **0.0.5**) |
 | フェーズ D `android-app` | 待機 (Ack preset 先行) |
 
 ## ゲート外・任意 `{@status:s-status-gates}`
@@ -199,15 +203,15 @@
 
 ## 全体スナップショット (レベル別) `{@status:s-h005}`
 
-[onot-parity.md](onot-parity.md) と同期 (2026-12-07時点)。
+[onot-parity.md](onot-parity.md) と同期 (2026-12-10時点)。
 
 | レベル | 完了率 (チェックリスト) | ひと言 |
 | --- | --- | --- |
-| L1: Ack backend | 100% (9/9) | SPDX → `OSS_Notice_*.md`、ゴールデン diff、onot カタログ、Ack argv スモーク |
+| L1: Ack backend | 100% (14/14) | SPDX → Notice、Declared fallback / DESCRIBES 見出し、ゴールデン diff |
 | L2: CLI | 100% (8/8) | argv / exit / 警告は onot 契約テスト済み |
 | L3: 入出力 | 100% (7/7) | CDX XML、SPDX 方言、PDF 構造化完了 |
 | L0: lockfile | 100% (8/8) | pnpm / yarn、ライセンス全文、複数 lock マージ |
-| 姉妹 Ack | 100% (4/4) | `engine: "oss-notice"` 実装・ドキュメント・テスト |
+| 姉妹 Ack | 100% (5/5) | `engine: oss-notice` + **Cozy Brew macos-app** 実運用確認 |
 
 **プロダクトゴール (L3全体):** チェックリスト **100%** ([§機能一覧](#status-s-features) 参照)
 
@@ -230,6 +234,8 @@
 | `doctor` | ✅ | スタンドアローン + `onot.yaml` 検証 |
 | `init --preset` | ✅ | C1同梱、Ack バイト parity |
 | `company:` → Notice 本文 | ✅ | ADR-006A |
+| L1macos-app ホスト | ✅ | Cozy Brew、`ack.config.json` preset + `onot.yaml` |
+| SPDX `host-sbom` → 製品名 | ✅ | `DESCRIBES` / v0.0.5 (Cozy Brew で検証) |
 
 ---
 
@@ -243,6 +249,7 @@
 | 2 | onot ゴールデン diff + CI | 完了 |
 | 3 | `@s2j/acknowledgements` `engine: "oss-notice"` | 完了 |
 | 4 | `test:doctor` (010含む) / CI `ACK_REPO` | 完了 |
+| 5 | Cozy Brew `macos-app` + `oss-notice` 実運用 | 完了 (2026-12-10) |
 
 ---
 
@@ -256,7 +263,7 @@
 * **L2** — 複数 `-f`、`html` / `text`、exit code、契約テスト
 * **L3 (第一段)** — CycloneDX JSON、`--online`、`-f pdf` 最小
 * **ADR-006 (0.0.2)** — `company:` 本文反映、`doctor` `onot.yaml`、`init --preset` + C1、テンプレート解決の厳格化 ([CHANGELOG.md](../CHANGELOG.md))
-* **L1Notice パリティ (unreleased)** — SPDX Declared fallback、`DESCRIBES` 製品名、`_Generated:` / Offer 文言 ([CHANGELOG.md](../CHANGELOG.md) `[unreleased]`)
+* **v0.0.5** — L1Notice パリティ + Cozy Brew `macos-app` 実運用確認 ([CHANGELOG.md](../CHANGELOG.md))
 
 ---
 
