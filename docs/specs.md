@@ -69,7 +69,7 @@ TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[o
 | Syft パイプライン (L1) | `sbom.spdx.json` + `onot.yaml` → `OSS_Notice_*.md` → Ack が `ACKNOWLEDGEMENTS.md` にコピー |
 | WordPress プラグイン (L0) | `composer.lock` 等 → ネイティブ CLI → `ACKNOWLEDGEMENTS.md` |
 | Node.js ホスト | `npm run` から `s2j-oss-notice` |
-| [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) | 移行後: `pipeline.engine: "oss-notice"` で venv 任意化 |
+| [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) | `preset: macos-app` + `pipeline.engine: "oss-notice"` — **ホストで確認済** (2026-12-10、[@s2j/oss-notice](https://www.npmjs.com/package/@s2j/oss-notice) **0.0.5**。[status.md](./status.md) |
 
 ## 進行管理 `{@specs:s-h005}`
 
