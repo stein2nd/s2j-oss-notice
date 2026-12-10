@@ -57,5 +57,6 @@ _Generated: yyyy-mm-dd_
 | ゴールデン比較 | 固定 SBOM + `onot.yaml`。比較前に構造を正規化 |
 | 契約テスト | L2: onot と同一 argv |
 | Ack E2E | `pipeline.engine: "oss-notice"` ([001-pipeline-engine.md](./decisions/001-pipeline-engine.md)) |
+| ホスト実運用 | Cozy Brew `macos-app` — onot 版と意味的同等 (2026-12-10、[pipeline-integration.md](./pipeline-integration.md) § ホスト) |
 | Ack preset テンプレ | `test/preset-onot-parity.test.ts` — 姉妹 `onot.yaml.example` と **バイト一致** ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) C1) |
 | onot ピン | [test/onot-version.txt](../test/onot-version.txt) |
