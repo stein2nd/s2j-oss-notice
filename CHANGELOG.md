@@ -4,6 +4,21 @@
 
 ## [unreleased]
 
+## [0.0.6] 2026-12-16
+
+### Changed
+
+* 開発依存 — Vite **8.4.4**、ESLint **10.17**、Prettier **3.10.3**、`typescript-eslint` **8.76**、`@s2j/docs-linter` **1.0.40**、`@types/node` **26.6.12** (`package.json` / lockfile)
+
+### Docs
+
+* [status.md](docs/status.md) — L1 **14/14**、Ack 連携 **5/5**、プロダクトゴール **65/65**、Cozy Brew `macos-app` 実運用 (2026-12-10)
+* [pipeline-integration.md](docs/pipeline-integration.md) / [onot-parity.md](docs/onot-parity.md) / [specs.md](docs/specs.md) — 上記ホスト確認と **0.0.5** 挙動に同期
+
+### Chore
+
+* `.gitignore` 拡張、共有 Cursor ルール [japanese-locale.mdc](.cursor/rules/japanese-locale.mdc)
+
 ## [0.0.5] 2026-12-09
 
 ### Fixed
@@ -65,7 +80,8 @@
 
 開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Ack 連携仕様・テスト。
 
-[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.5...HEAD
+[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.6...HEAD
+[0.0.6]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.6
 [0.0.5]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.5
 [0.0.4]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.4
 [0.0.3]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.3
