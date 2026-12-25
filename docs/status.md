@@ -57,7 +57,7 @@
 
 **L1完了定義 (npm v1.0.0想定):** **L1チェックリストは100%**。**Ack 連携** は姉妹側で実装済み (姉妹リポジトリへのマージ PR のみ任意)。
 
-**プロダクトゴール (L3):** チェックリスト **65項目中65項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
+**プロダクトゴール (L3):** チェックリスト **66項目中66項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
 
 **ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml`: **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Ack 連携](#status-s-status-ack))。**WordPress (2026-12-25):** Local Sites 上の [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) をテストベッドとした、Ack `wordpress` + 本 CLI 経由の `build/ACKNOWLEDGEMENTS.md` (Components / GPL Used by、`s2j/wp-help-tab` Copyright 列): 変更なし、Ack SPDX 前処理と fork Syft が論点 ([Ack test-results](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/test-results.md))。
 

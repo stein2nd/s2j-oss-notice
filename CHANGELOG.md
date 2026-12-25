@@ -13,7 +13,7 @@
 
 ### Docs
 
-* [status.md](docs/status.md): Inquiry Destination `wordpress` + `oss-notice` ホスト実運用 (2026-12-25、Notice 出力は変更なし・論点は Ack / fork Syft)
+* [status.md](docs/status.md): Inquiry Destination `wordpress` + `oss-notice` ホスト実運用 (2026-12-25、Notice 出力は変更なし・論点は Ack / fork Syft); プロダクトゴール **66/66** (`docs:status-checklist`)
 
 ## [0.0.6] 2026-12-16
 
