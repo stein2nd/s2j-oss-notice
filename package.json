@@ -1,6 +1,6 @@
 {
   "name": "@s2j/oss-notice",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "OSS Notice (SPDX/L1, Ack backend) and lockfile-to-Acknowledgements (L0 standalone) for Composer, npm, pnpm, and yarn.",
   "type": "module",
   "author": "Koutarou ISHIKAWA",
@@ -51,6 +51,8 @@
   "scripts": {
     "lint:docs": "s2j-docs-linter ./README.md ./CHANGELOG.md ./docs/*.md ./docs/**/*.md ./docs_mod/*.md ./docs_mod/**/*.md",
     "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
+    "version:check:lock": "node ./scripts/sync-package-lock-version.mjs --check",
+    "version:sync:lock": "node ./scripts/sync-package-lock-version.mjs",
     "docs:status-checklist": "python3 scripts/sync-status-checklist.py",
     "licenses:sync": "python3 scripts/sync-bundled-licenses.py",
     "sync:presets": "node scripts/sync-ack-onot-presets.mjs",

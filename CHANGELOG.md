@@ -4,6 +4,17 @@
 
 ## [unreleased]
 
+## [0.0.7] 2026-12-25
+
+### Chore
+
+* `version:check:lock` / `version:sync:lock`: `package.json` ↔ `package-lock.json` ルートバージョン同期 ([scripts/sync-package-lock-version.mjs](scripts/sync-package-lock-version.mjs))
+* `package-lock.json`: ルート `version` / `packages[""].version` を package.json に追随 (**0.0.6** 公開時の lock ルート版のずれを解消)
+
+### Docs
+
+* [status.md](docs/status.md): Inquiry Destination `wordpress` + `oss-notice` ホスト実運用 (2026-12-25、Notice 出力は変更なし・論点は Ack / fork Syft)
+
 ## [0.0.6] 2026-12-16
 
 ### Changed
@@ -80,7 +91,8 @@
 
 開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Ack 連携仕様・テスト。
 
-[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.6...HEAD
+[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.7...HEAD
+[0.0.7]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.7
 [0.0.6]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.6
 [0.0.5]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.5
 [0.0.4]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.4

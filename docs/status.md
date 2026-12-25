@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-10 |
+| 最終更新 | 2026-12-25 |
 | 仕様版 (正本) | [specs.md](specs.md) → **1.0.0-spec** |
 | npm パッケージ | `@s2j/oss-notice` **0.0.5** ([package.json](../package.json)) |
 | onot 比較ピン | [test/onot-version.txt](../test/onot-version.txt) → **1.2.0** |
@@ -59,7 +59,7 @@
 
 **プロダクトゴール (L3):** チェックリスト **65項目中65項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
 
-**ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml` — **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Ack 連携](#status-s-status-ack))。
+**ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml`: **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Ack 連携](#status-s-status-ack))。**WordPress (2026-12-25):** Local Sites 上の [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) をテストベッドとした、Ack `wordpress` + 本 CLI 経由の `build/ACKNOWLEDGEMENTS.md` (Components / GPL Used by、`s2j/wp-help-tab` Copyright 列): 変更なし、Ack SPDX 前処理と fork Syft が論点 ([Ack test-results](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/test-results.md))。
 
 **横断 (ADR-006Epic):** フェーズ A – C 完了 (2026-12-07)。フェーズ D は [§Epic トラッキング](#status-s-status-adr006-epic)(100% 分母外)。
 
@@ -164,7 +164,8 @@
 * [x] 本リポジトリの統合仕様 ([pipeline-integration.md](pipeline-integration.md))
 * [x] [`s2j-acknowledgements` `pipeline.md`](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/pipeline.md) 更新 (`engine` 節・`oss-notice` コマンド形)
 * [x] Ack 側 `pipeline.engine: "oss-notice"` 実装と E2E (`notice-generate.ts`、姉妹 `notice-engine.test.ts`)
-* [x] ホスト実運用 — Cozy Brew `macos-app` + `oss-notice` (製品名、GPL Licenses、`_Generated:`、Offer / `company:`、**@0.0.5**、2026-12-10)
+* [x] ホスト実運用: Cozy Brew `macos-app` + `oss-notice` (製品名、GPL Licenses、`_Generated:`、Offer / `company:`、**@0.0.5**、2026-12-10)
+* [x] ホスト実運用: Inquiry Destination `wordpress` + `oss-notice` (2026-12-25、Ack unreleased + fork Syft、テストベッド Local Sites)
 
 ### CLI `doctor` (スタンドアローン) `{@status:s-status-doctor}`
 
@@ -235,6 +236,7 @@
 | `init --preset` | ✅ | C1同梱、Ack バイト parity |
 | `company:` → Notice 本文 | ✅ | ADR-006A |
 | L1macos-app ホスト | ✅ | Cozy Brew、`ack.config.json` preset + `onot.yaml` |
+| L1wordpress ホスト (参考) | ✅ | Inquiry Destination、`noticeProductName` + GPL 表 (2026-12-25) |
 | SPDX `host-sbom` → 製品名 | ✅ | `DESCRIBES` / v0.0.5 (Cozy Brew で検証) |
 
 ---
@@ -250,6 +252,7 @@
 | 3 | `@s2j/acknowledgements` `engine: "oss-notice"` | 完了 |
 | 4 | `test:doctor` (010含む) / CI `ACK_REPO` | 完了 |
 | 5 | Cozy Brew `macos-app` + `oss-notice` 実運用 | 完了 (2026-12-10) |
+| 6 | Inquiry Destination `wordpress` + `oss-notice` (Ack パイプライン) | 完了 (2026-12-25、ヘルプタブ UI は wp-help-tab 側未) |
 
 ---
 
