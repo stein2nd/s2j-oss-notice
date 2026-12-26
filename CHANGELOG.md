@@ -4,7 +4,23 @@
 
 ## [unreleased]
 
+## [0.0.8] 2026-12-26
+
+### Chore
+
+* [LICENSE](LICENSE) — GPL テンプレートのプログラム名・著作権行を具体化
+
+### Docs
+
+* [README.md](README.md): **Generation Pipeline**: Ack L1の4段 (Syft、Feluda、本 CLI Notice、Ack コピー)、L0短経路。**表示** は [S2J WP Help Tab](https://github.com/stein2nd/s2j-wp-help-tab) / [S2J About Window](https://github.com/stein2nd/s2j-about-window)、**生成** は本 CLI と Ack
+* [status.md](docs/status.md): Inquiry Destination `wordpress` — `generate` (2026-12-25) と WP Help Tab 表示 (2026-12-26)、実運用表・マイルストーン #6を更新
+* [status.md](docs/status.md): 索引 `npm パッケージ` **v0.0.8**、マイルストーン **v0.0.6** / **v0.0.7** / **v0.0.8** を追随
+
 ## [0.0.7] 2026-12-25
+
+### Fixed
+
+* [status.md](docs/status.md): Ack ホスト実運用項目 (+1) 後もプロダクトゴール **65/65** のままだった件 → **66/66** (`npm run docs:status-checklist`、`test/status-checklist.test.ts`)
 
 ### Chore
 
@@ -91,7 +107,8 @@
 
 開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Ack 連携仕様・テスト。
 
-[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.7...HEAD
+[unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.8...HEAD
+[0.0.8]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.8
 [0.0.7]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.7
 [0.0.6]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.6
 [0.0.5]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.5

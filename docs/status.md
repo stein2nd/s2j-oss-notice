@@ -2,9 +2,9 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-25 |
+| 最終更新 | 2026-12-26 |
 | 仕様版 (正本) | [specs.md](specs.md) → **1.0.0-spec** |
-| npm パッケージ | `@s2j/oss-notice` **0.0.5** ([package.json](../package.json)) |
+| npm パッケージ | `@s2j/oss-notice` **0.0.8** ([package.json](../package.json)) |
 | onot 比較ピン | [test/onot-version.txt](../test/onot-version.txt) → **1.2.0** |
 
 ---
@@ -59,7 +59,7 @@
 
 **プロダクトゴール (L3):** チェックリスト **66項目中66項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
 
-**ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml`: **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Ack 連携](#status-s-status-ack))。**WordPress (2026-12-25):** Local Sites 上の [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) をテストベッドとした、Ack `wordpress` + 本 CLI 経由の `build/ACKNOWLEDGEMENTS.md` (Components / GPL Used by、`s2j/wp-help-tab` Copyright 列): 変更なし、Ack SPDX 前処理と fork Syft が論点 ([Ack test-results](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/test-results.md))。
+**ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml`: **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Ack 連携](#status-s-status-ack))。**WordPress (2026-12-25):** Local Sites 上の [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) で Ack `wordpress` 経由の `build/ACKNOWLEDGEMENTS.md` (英文 OSS Notice 冒頭、Components、`s2j/wp-help-tab` Copyright 列) — [Ack test-results](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/test-results.md) `Inquiry-Destination-wordpress`。**2026-12-26:** 当該 Markdown を [S2J WP Help Tab](https://github.com/stein2nd/s2j-wp-help-tab) ヘルプタブで表示 (Notice 本文ロケール化は対象外。[wp-help-tab localization_spec](https://github.com/stein2nd/s2j-wp-help-tab/blob/main/docs/localization_spec.md))。
 
 **横断 (ADR-006Epic):** フェーズ A – C 完了 (2026-12-07)。フェーズ D は [§Epic トラッキング](#status-s-status-adr006-epic)(100% 分母外)。
 
@@ -236,7 +236,7 @@
 | `init --preset` | ✅ | C1同梱、Ack バイト parity |
 | `company:` → Notice 本文 | ✅ | ADR-006A |
 | L1macos-app ホスト | ✅ | Cozy Brew、`ack.config.json` preset + `onot.yaml` |
-| L1wordpress ホスト (参考) | ✅ | Inquiry Destination、`noticeProductName` + GPL 表 (2026-12-25) |
+| L1wordpress ホスト (参考) | ✅ | Inquiry Destination、generate (2026-12-25) + WP Help Tab 表示 (2026-12-26) |
 | SPDX `host-sbom` → 製品名 | ✅ | `DESCRIBES` / v0.0.5 (Cozy Brew で検証) |
 
 ---
@@ -252,7 +252,7 @@
 | 3 | `@s2j/acknowledgements` `engine: "oss-notice"` | 完了 |
 | 4 | `test:doctor` (010含む) / CI `ACK_REPO` | 完了 |
 | 5 | Cozy Brew `macos-app` + `oss-notice` 実運用 | 完了 (2026-12-10) |
-| 6 | Inquiry Destination `wordpress` + `oss-notice` (Ack パイプライン) | 完了 (2026-12-25、ヘルプタブ UI は wp-help-tab 側未) |
+| 6 | Inquiry Destination `wordpress` + `oss-notice` (Ack → ヘルプ表示) | 完了 (2026-12-25: generate、2026-12-26: [wp-help-tab](https://github.com/stein2nd/s2j-wp-help-tab) 手動 Pass) |
 
 ---
 
@@ -266,7 +266,10 @@
 * **L2** — 複数 `-f`、`html` / `text`、exit code、契約テスト
 * **L3 (第一段)** — CycloneDX JSON、`--online`、`-f pdf` 最小
 * **ADR-006 (0.0.2)** — `company:` 本文反映、`doctor` `onot.yaml`、`init --preset` + C1、テンプレート解決の厳格化 ([CHANGELOG.md](../CHANGELOG.md))
-* **v0.0.5** — L1Notice パリティ + Cozy Brew `macos-app` 実運用確認 ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.0.5** — **L1** Notice パリティ + Cozy Brew `macos-app` 実運用確認 ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.0.6** — 開発依存の更新 ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.0.7** — `package-lock` 版同期スクリプト、チェックリスト **66/66** ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.0.8** — README **Generation Pipeline**、WP Help Tab 実運用メモ ([CHANGELOG.md](../CHANGELOG.md))
 
 ---
 
