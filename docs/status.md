@@ -306,7 +306,7 @@
 * **v0.0.6** — 開発依存の更新 ([CHANGELOG.md](../CHANGELOG.md))
 * **v0.0.7** — `package-lock` バージョン同期スクリプト、チェックリスト **66/66** ([CHANGELOG.md](../CHANGELOG.md))
 * **v0.0.8** — README **Generation Pipeline**、WP Help Tab 実運用メモ ([CHANGELOG.md](../CHANGELOG.md))
-* **v0.1.0** — ADR-007 Notice ボイラープレート i18n、ロケール、`l10n/gettext` ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.1.0** — Notice ボイラープレート i18n (ADR-007)、ロケール、`l10n/gettext` ([CHANGELOG.md](../CHANGELOG.md))
 
 ---
 
