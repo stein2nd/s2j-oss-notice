@@ -7,8 +7,8 @@
 
 | npm 版 | 製品スコープ | 前提 |
 | --- | --- | --- |
-| **v1.0.0** | **L1** — SPDX JSON → `OSS_Notice_*.md`、Ack `pipeline.engine: "oss-notice"` で onot 差し替え | [specs.md](../specs.md) の v1完了定義 |
-| **v2.0.0** | **L0単体** — lockfile 直通、`--out-file`、`ACKNOWLEDGEMENTS.md` 向け。**Syft / Ack 不要** | **v1.0.0公開後** に tag `v2.0.0` ([CHANGELOG.md](../../CHANGELOG.md)) |
+| **v1.0.0** | **L1** — SPDX JSON → `OSS_Notice_*.md`、Acknowledgements `pipeline.engine: "oss-notice"` で onot 差し替え | [specs.md](../specs.md) の v1完了定義 |
+| **v2.0.0** | **L0単体** — lockfile 直通、`--out-file`、`ACKNOWLEDGEMENTS.md` 向け。**Syft / Acknowledgements 不要** | **v1.0.0公開後** に tag `v2.0.0` ([CHANGELOG.md](../../CHANGELOG.md)) |
 | `0.0.x` | 開発中 (現行) | チェックリスト100% でも semver は手動 |
 
 ## L0単体ホスト (G4) `{@005-npm-release-l0-standalone:s-h002}`
@@ -35,5 +35,5 @@
 
 ## 理由 `{@005-npm-release-l0-standalone:s-h004}`
 
-* L1 (onot 置き換え) と L0 (WordPress / 単一リポジトリ lock) は **購入者・導入ストーリーが異なる**。v2で L0を前面に出し、v1は Ack バックエンド向けに固定する。
+* L1 (onot 置き換え) と L0 (WordPress / 単一リポジトリ lock) は **購入者・導入ストーリーが異なる**。v2で L0を前面に出し、v1は Acknowledgements バックエンド向けに固定する。
 * 実装は先行しても、**マーケ語彙と tag** は分離し、ホストが「SBOM だけ」「lock だけ」を選びやすくする。

@@ -6,9 +6,9 @@
 
 TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[onot](https://github.com/sktelecom/onot) を **置き換え可能な OSS Notice エンジン** とする **設計上の目標** に、onot CLI 契約 (入力 SBOM、設定 YAML、出力 Notice、終了コード) を段階的に整合させます。
 
-**v1の実装順序:** **L1** (Ack パイプライン backend) を完了してから **L0** (lockfile 直通) を拡張する。L0は onot 互換の要件を満たさない。
+**v1の実装順序:** **L1** (Acknowledgements パイプライン backend) を完了してから **L0** (lockfile 直通) を拡張する。L0は onot 互換の要件を満たさない。
 
-**リリース語彙:** **npm v1.0.0** = 置き換えレベル **L1完了** (SPDX JSON → `OSS_Notice_*.md`、Ack `pipeline.engine: "oss-notice"` で差し替え可能)。**npm v2.0.0** = **L0単体製品** (lockfile → `--out-file`、Syft / Ack 不要。[l0-standalone.md](./l0-standalone.md)、[ADR-005](./decisions/005-npm-release-l0-standalone.md))。**v2tag は v1公開後。**
+**リリース語彙:** **npm v1.0.0** = 置き換えレベル **L1完了** (SPDX JSON → `OSS_Notice_*.md`、Acknowledgements `pipeline.engine: "oss-notice"` で差し替え可能)。**npm v2.0.0** = **L0単体製品** (lockfile → `--out-file`、Syft / Acknowledgements 不要。[l0-standalone.md](./l0-standalone.md)、[ADR-005](./decisions/005-npm-release-l0-standalone.md))。**v2tag は v1公開後。**
 
 ## シリーズ位置付け `{@specs:s-h001}`
 
@@ -22,7 +22,7 @@ TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[o
 | Runtime | Node.js **22+** |
 | 姉妹 | [`@s2j/acknowledgements`](https://github.com/stein2nd/s2j-acknowledgements)、[`@s2j/docs-linter`](https://github.com/stein2nd/docs-linter) |
 | 中間成果物 | **OSS Notice** (`OSS_Notice_*.md` 等) |
-| ホスト最終成果物 | **Acknowledgements** (デフォルト `ACKNOWLEDGEMENTS.md`。Ack CLI が Notice を無加工コピー) |
+| ホスト最終成果物 | **Acknowledgements** (デフォルト `ACKNOWLEDGEMENTS.md`。Acknowledgements CLI が Notice を無加工コピー) |
 
 ## 仕様正本マトリックス `{@specs:s-h002}`
 
@@ -35,14 +35,15 @@ TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[o
 | CLI、exit code、フォーマット | [cli.md](./cli.md) |
 | TypeScript API | [api.md](./api.md) |
 | onot 置き換え L0– L3、検証 | [onot-parity.md](./onot-parity.md) |
-| Ack 連携、`pipeline.engine` | [pipeline-integration.md](./pipeline-integration.md) |
+| Acknowledgements 連携、`pipeline.engine` | [pipeline-integration.md](./pipeline-integration.md) |
 | 機能優先度 | [priorities.md](./priorities.md) |
-| onot / 第三者ライセンス | [license-onot.md](./license-onot.md) |
+| onot / サードパーティーライセンス | [license-onot.md](./license-onot.md) |
 | 実装 vs 仕様 | [status.md](./status.md) |
 | 昇格済み草案スナップショット | [archive/](./archive/README.md) |
 | L0単体ホスト (G4) | [l0-standalone.md](./l0-standalone.md) |
 | npm semver (v1 / v2) | [decisions/005-npm-release-l0-standalone.md](./decisions/005-npm-release-l0-standalone.md) |
 | `onot.yaml` / preset / Epic C/D | [decisions/006-onot-yaml-config-and-presets.md](./decisions/006-onot-yaml-config-and-presets.md)、[issues/006-phase-c.md](./issues/006-phase-c.md) |
+| Notice ボイラープレート i18n | [decisions/007-notice-markdown-i18n.md](./decisions/007-notice-markdown-i18n.md)、[archive/009](./archive/009-notice-markdown-boilerplate-i18n.md) |
 | ADR | [decisions/](./decisions/) |
 
 ## 仕様書一覧 `{@specs:s-h003}`
@@ -53,20 +54,20 @@ TypeScript 製 **`@s2j/oss-notice`** (`s2j-oss-notice` CLI) の索引です。[o
 | [architecture.md](./architecture.md) | 設計方針、パイプライン、データモデル、リポジトリ構成、実装ガイド |
 | [cli.md](./cli.md) | `generate` (onot 互換 / ネイティブ)、`init --preset`、`doctor`、`exit code` |
 | [publish.md](./publish.md) | npm 同梱 (`config/presets/`)、`sync:presets` メンテ |
-| [archive/](./archive/README.md) | 昇格済み草案スナップショット (007/008) |
+| [archive/](./archive/README.md) | 昇格済み草案スナップショット (007/008/009) |
 | [api.md](./api.md) | `generateNotice()`。L1は CLI 契約が正本 |
 | [onot-parity.md](./onot-parity.md) | 置き換えレベル、機能対応表、成果物互換、テスト |
 | [pipeline-integration.md](./pipeline-integration.md) | `@s2j/acknowledgements` との統合 |
 | [priorities.md](./priorities.md) | P0– P2と L0– L3 |
 | [license-onot.md](./license-onot.md) | GPL と onot (Apache-2.0) |
 | [status.md](./status.md) | SPEC1.0.0-spec と実装の差分 |
-| [decisions/](./decisions/) | D-006、D-007等 |
+| [decisions/](./decisions/) | D-006、**D-007 (Notice i18n)** 等 |
 
 ## 参照ユースケース `{@specs:s-h004}`
 
 | ホスト | 流れ |
 | --- | --- |
-| Syft パイプライン (L1) | `sbom.spdx.json` + `onot.yaml` → `OSS_Notice_*.md` → Ack が `ACKNOWLEDGEMENTS.md` にコピー |
+| Syft パイプライン (L1) | `sbom.spdx.json` + `onot.yaml` → `OSS_Notice_*.md` → Acknowledgements が `ACKNOWLEDGEMENTS.md` にコピー |
 | WordPress プラグイン (L0) | `composer.lock` 等 → ネイティブ CLI → `ACKNOWLEDGEMENTS.md` |
 | Node.js ホスト | `npm run` から `s2j-oss-notice` |
 | [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) | `preset: macos-app` + `pipeline.engine: "oss-notice"` — **ホストで確認済** (2026-12-10、[@s2j/oss-notice](https://www.npmjs.com/package/@s2j/oss-notice) **0.0.5**。[status.md](./status.md) |

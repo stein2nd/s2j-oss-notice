@@ -35,6 +35,9 @@ docs-linter.code-workspace
 .env
 .env.local
 
+# Gettext compile artifacts (Poedit "save MO"; runtime JSON is src/l10n/*.json)
+/l10n/gettext/*.mo
+
 # Build / cache
 /dist/
 /release/

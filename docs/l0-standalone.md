@@ -71,7 +71,7 @@ npx s2j-oss-notice generate -i composer.lock -f md --out-file ACKNOWLEDGEMENTS.m
 git diff --exit-code ACKNOWLEDGEMENTS.md   # 任意: ドリフト検出
 ```
 
-## Ack パイプラインとの関係 `{@l0-standalone:s-h007}`
+## Acknowledgements パイプラインとの関係 `{@l0-standalone:s-h007}`
 
 併用してもよいが、同一ファイルを両方で上書きしないよう、ホスト側でパスを分けます。
 

@@ -25,7 +25,15 @@ Clean Architecture の厳密なレイヤー分離は、採用しません。
 | `licenseSpdx` | [`pickSpdxPackageLicense`](../src/adapters/spdx/license-fields.ts): `licenseConcluded` → `licenseDeclared` の順。**`NOASSERTION` / `NONE` はスキップ** (Concluded のみ NOASSERTION でも Declared を採用) |
 | `copyright` | `packages[].copyrightText`。**`NOASSERTION` / `NONE` は空** (表では空セル) |
 
-`OSS Notice for …` の製品名: SBOM 文書名 (プレースホルダ除く) → SPDX `DESCRIBES` → `onot.yaml` `company.organization` ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) § 見出し、[`notice-product-name.ts`](../src/core/notice-product-name.ts))。
+`OSS Notice for …` の製品名: SBOM 文書名 (プレースホルダ除く) → SPDX `DESCRIBES` → `onot.yaml` `company.organization` ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) § 見出し、[`notice-product-name.ts`](../src/core/notice-product-name.ts))。Acknowledgements L1では [姉妹 ADR-007](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/007-notice-product-name-resolution.md) が `documentName` 優先順の正本。定型句テンプレートは [ADR-007](./decisions/007-notice-markdown-i18n.md)。
+
+### Notice ボイラープレート (l10n) `{@architecture:s-notice-l10n}`
+
+| 項目 | 内容 |
+| --- | --- |
+| 方針 | ボイラープレート `t(key, …)` ([ADR-007](./decisions/007-notice-markdown-i18n.md))。カタログ `src/l10n/notice.<locale>.json`、手順 [l10n.md](./l10n.md) |
+| レンダラー | `onot-markdown` + `onot-shared` (offer/footer) が必須。L0 `acknowledgements-markdown` は対象外 |
+| 表示 | 生成 Markdown は単一ロケール。WP / About はファイルをそのまま表示 (実行時 `__()` / `tr()` しない) |
 
 ## 処理パイプライン `{@architecture:s-h003}`
 
@@ -92,6 +100,7 @@ src/
 ├── compat/onot-cli.ts      # argv 正規化 (L1)
 ├── core/
 ├── adapters/               # spdx, cyclonedx, lockfile, onot-config
+├── l10n/                   # notice.en.json, t() (ADR-007、フェーズ A 実装)
 ├── renderers/
 └── index.ts
 config/
@@ -109,10 +118,10 @@ test/
 ## 実装ガイド `{@architecture:s-h006}`
 
 1. **単一コア:** SPDX → `NoticeDocument` → 全レンダラー。lockfile 経路 (レベル L0) はアダプタで Core に合流。
-2. **互換レイヤ:** `compat/onot-cli.ts` と `renderers/onot-markdown/` を、Ack backend 対応 (レベル L1) と同時に分離する。
-3. **テスト:** upstream `slice_notice` 相当の fixture + 正規化 diff → パーサー単体 → Ack E2E (onot 併走)。
-4. **onot ピン:** [test/onot-version.txt](../test/onot-version.txt) に Ack と同系のバージョンを記載。
-5. **`init` サブコマンド:** 薄型 (`onot.yaml` テンプレートコピー)。`--preset` は `src/init/onot-template.ts` でパス解決 (`dir` のみ `shared`、他 ID は専用 file のみ、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md))。**フルホスト** (`ack.config.json` / venv) は Ack `init` が正本 ([decisions/004-doctor-and-init-scope.md](./decisions/004-doctor-and-init-scope.md))。
+2. **互換レイヤ:** `compat/onot-cli.ts` と `renderers/onot-markdown/` を、Acknowledgements backend 対応 (レベル L1) と同時に分離する。
+3. **テスト:** upstream `slice_notice` 相当の fixture + 正規化 diff → パーサー単体 → Acknowledgements E2E (onot 併走)。
+4. **onot ピン:** [test/onot-version.txt](../test/onot-version.txt) に Acknowledgements と同系のバージョンを記載。
+5. **`init` サブコマンド:** 薄型 (`onot.yaml` テンプレートコピー)。`--preset` は `src/init/onot-template.ts` でパス解決 (`dir` のみ `shared`、他 ID は専用 file のみ、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md))。**フルホスト** (`ack.config.json` / venv) は Acknowledgements `init` が正本 ([decisions/004-doctor-and-init-scope.md](./decisions/004-doctor-and-init-scope.md))。
 6. **preset テンプレート:** 機械正本は姉妹 `presets/**` → `npm run sync:presets` → `config/presets/` (手動コミット、`prepack` なし)。
 7. **warnings:** CLI は stderr (onot 同様)。API は `warnings[]` ([api.md](./api.md))。
 

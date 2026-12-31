@@ -4,6 +4,7 @@
 
 * **CLI と同一コア:** `generateNotice()` は `runGenerate()` のエイリアスです。L1– L3のオプションは [cli.md](./cli.md) と同じ意味です。
 * 型の正本は `src/types/api.ts` です。ビルド後は `dist/index.d.ts` から参照します。
+* **ボイラープレート文言:** レンダラー内 `t('notice.*')` ([ADR-007](./decisions/007-notice-markdown-i18n.md))。`locale` / `onot.yaml` `locale:` でカタログ切替 ([l10n.md](./l10n.md))。
 
 ## エントリーポイント `{@api:s-h002}`
 
@@ -33,6 +34,7 @@ import type {
 | `format` | `NoticeFormat?` | `"md"` | 単一出力。`markdown` は `md` のエイリアス |
 | `formats` | `OnotRenderFormat[]?` | — | 複数出力 (`html` \| `text` \| `md` \| `pdf`)。`format` より優先 |
 | `configPath` | `string?` | — | **L1:** `onot.yaml` |
+| `locale` | `string?` | `en` | **L1:** ボイラープレートロケール (`ja` 等)。CLI `--locale` / `onot.yaml` `locale:`。`locale` 指定時は YAML より優先 |
 | `strict` | `boolean?` | `false` | **L2:** 未解決ライセンスで `LicenseResolveError` (exit3相当) |
 | `offline` | `boolean?` | `true` | **L3:** bundled `licenses.json` のみ。`false` で spdx.org 取得。CLI `--online` と同等 |
 | `quiet` | `boolean?` | — | CLI 向け。API では警告配列は常に返る |

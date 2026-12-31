@@ -14,5 +14,6 @@
 | --- | --- |
 | [007-init-preset-phase-c.md](./007-init-preset-phase-c.md) | [ADR-006](../decisions/006-onot-yaml-config-and-presets.md) フェーズ C、[cli.md](../cli.md) § `init` |
 | [008-epic-adr006-phase-cd.md](./008-epic-adr006-phase-cd.md) | 同上 + [issues/006-phase-c.md](../issues/006-phase-c.md)、ADR-006§ Epic/D |
+| [009-notice-markdown-boilerplate-i18n.md](./009-notice-markdown-boilerplate-i18n.md) | [ADR-007](../decisions/007-notice-markdown-i18n.md)、[onot-parity.md](../onot-parity.md) |
 
 昇格フロー: [docs_mod/README.md](../../docs_mod/README.md)。

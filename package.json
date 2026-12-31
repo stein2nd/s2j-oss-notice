@@ -1,6 +1,6 @@
 {
   "name": "@s2j/oss-notice",
-  "version": "0.0.8",
+  "version": "0.1.0",
   "description": "OSS Notice (SPDX/L1, Ack backend) and lockfile-to-Acknowledgements (L0 standalone) for Composer, npm, pnpm, and yarn.",
   "type": "module",
   "author": "Koutarou ISHIKAWA",
@@ -54,6 +54,9 @@
     "version:check:lock": "node ./scripts/sync-package-lock-version.mjs --check",
     "version:sync:lock": "node ./scripts/sync-package-lock-version.mjs",
     "docs:status-checklist": "python3 scripts/sync-status-checklist.py",
+    "l10n:export-pot": "node scripts/export-notice-pot.mjs",
+    "l10n:sync-json": "node scripts/sync-notice-po-to-json.mjs",
+    "l10n:bootstrap-po": "node scripts/bootstrap-notice-po.mjs",
     "licenses:sync": "python3 scripts/sync-bundled-licenses.py",
     "sync:presets": "node scripts/sync-ack-onot-presets.mjs",
     "lint": "eslint . && npm run typecheck && npm run format:check",
@@ -73,16 +76,16 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@s2j/docs-linter": "^1.0.40",
+    "@s2j/docs-linter": "^1.0.44",
     "@types/node": "^26.6.12",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "allowScripts": {
@@ -98,7 +101,7 @@
   },
   "dependencies": {
     "commander": "^15.1.0",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "yaml": "^2.9.1"
   }
 }

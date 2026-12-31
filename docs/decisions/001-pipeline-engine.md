@@ -18,4 +18,4 @@
 ## 理由 `{@001-pipeline-engine:s-h002}`
 
 * エンジン名と npm パッケージ (`@s2j/oss-notice`) が対応し、実装時の迷いが少ない。
-* 既存 Ack 草案の `builtin` 予約と衝突するため、本 initiative では **明示名** に統一する。
+* 既存 Acknowledgements 草案の `builtin` 予約と衝突するため、本 initiative では **明示名** に統一する。

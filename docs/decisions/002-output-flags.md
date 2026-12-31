@@ -15,6 +15,6 @@
 
 ## 理由 `{@002-output-flags:s-h002}`
 
-Ack / onot は `-o` をディレクトリとして使う。lockfile 直通で単一ファイルに書く用途は **`--out-file`** で分離し、パーサーの誤判定を防ぐ。
+Acknowledgements / onot は `-o` をディレクトリとして使う。lockfile 直通で単一ファイルに書く用途は **`--out-file`** で分離し、パーサーの誤判定を防ぐ。
 
 正本: [cli.md](../cli.md)。

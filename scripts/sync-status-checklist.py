@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / "docs" / "status.md"
 
 CHECKLIST_START = "## 100% 完了条件チェックリスト"
-CHECKLIST_END = "## ゲート外・任意"
+CHECKLIST_END = "## ADR-006Epic"
 ITEM_RE = re.compile(r"^\* \[(x| )\]", re.MULTILINE)
 GOAL_RE = re.compile(
     r"(\*\*プロダクトゴール \(L3\):\*\* チェックリスト )\*\*\d+項目中\d+項目\*\* = \*\*\d+%\*\*",

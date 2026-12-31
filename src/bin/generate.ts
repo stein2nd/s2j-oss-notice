@@ -17,6 +17,7 @@ import {
   runGenerate,
   UnknownInputError,
 } from "../core/generate.js";
+import { NoticeLocaleError } from "../l10n/format-msg.js";
 import { summarizeWarnings } from "../compat/warnings.js";
 
 function collectFormat(value: string, previous: string[] = []): string[] {
@@ -55,6 +56,7 @@ export async function runGenerateCommand(argv: string[]): Promise<number> {
     .addOption(new Option("--output <dir>", "alias for --output-dir").hideHelp())
     .option("--out-file <path>", "write a single file (L0)")
     .option("--config <path>", "onot.yaml")
+    .option("--locale <code>", "notice boilerplate locale (default en; e.g. ja)")
     .option("--include-dev", "include dev dependencies (lockfile)")
     .option("--resolve-license-text", "embed resolved license full text (lockfile)")
     .option("--strict", "treat unresolved license text as fatal (exit 3)")
@@ -73,6 +75,7 @@ export async function runGenerateCommand(argv: string[]): Promise<number> {
     output?: string;
     outFile?: string;
     config?: string;
+    locale?: string;
     includeDev?: boolean;
     strict?: boolean;
     online?: boolean;
@@ -149,6 +152,7 @@ export async function runGenerateCommand(argv: string[]): Promise<number> {
       outputDir,
       outFile: opts.outFile,
       configPath: opts.config,
+      locale: opts.locale,
       includeDev: opts.includeDev,
       resolveLicenseText: opts.resolveLicenseText,
       strict: opts.strict,
@@ -204,7 +208,8 @@ export async function runGenerateCommand(argv: string[]): Promise<number> {
       err instanceof ComposerLockError ||
       err instanceof PackageLockError ||
       err instanceof PnpmLockError ||
-      err instanceof YarnLockError
+      err instanceof YarnLockError ||
+      err instanceof NoticeLocaleError
     ) {
       console.error(`error: ${err.message}`);
       return err.exitCode;

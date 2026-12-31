@@ -1,4 +1,5 @@
 import type { OnotCompanyConfig } from "../../adapters/onot-config.js";
+import { t } from "../../l10n/format-msg.js";
 
 export function copyrightNoticeLine(company: OnotCompanyConfig | null | undefined): string | null {
   if (!company) {
@@ -9,7 +10,7 @@ export function copyrightNoticeLine(company: OnotCompanyConfig | null | undefine
   if (!holder || year === undefined || year === null) {
     return null;
   }
-  return `Copyright © ${year} ${holder}. All rights reserved.`;
+  return t("notice.copyright", String(year), holder);
 }
 
 export function offerOfSourceCopyrightLine(
@@ -23,22 +24,20 @@ export function offerOfSourceCopyrightLine(
   if (!holder || year === undefined || year === null) {
     return null;
   }
-  return `Copyright ${year} ${holder}`;
+  return t("notice.offer.copyright", String(year), holder);
 }
 
 export function offerOfSourceParagraphs(company: OnotCompanyConfig | null | undefined): string[] {
-  const lines = [
-    "This product contains open source software. Where required by the applicable license, you may obtain the corresponding source code.",
-  ];
+  const lines = [t("notice.offer.lead")];
 
   const url = company?.source_download_url?.trim();
   if (url) {
-    lines.push(`Source code is available at ${url}.`);
+    lines.push(t("notice.offer.source_url", url));
   }
 
   const email = company?.contact_email?.trim();
   if (email) {
-    lines.push(`For questions about open source compliance, contact ${email}.`);
+    lines.push(t("notice.offer.contact", email));
   }
 
   const offerCopyright = offerOfSourceCopyrightLine(company);

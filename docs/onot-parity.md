@@ -4,7 +4,7 @@
 
 | レベル | 名称 | 完了条件 |
 | --- | --- | --- |
-| **L1** | Ack backend | `generate -i sbom -f md -o <dir> --config onot.yaml` → `OSS_Notice_*.md` |
+| **L1** | Acknowledgements backend | `generate -i sbom -f md -o <dir> --config onot.yaml` → `OSS_Notice_*.md` |
 | **L2** | onot CLI 互換 | 主要フラグ、`exit code`、stderr 警告 |
 | **L3** | 入出力パリティ | SPDX 方言拡張、CycloneDX、PDF、`--online` |
 | **L0** | lockfile 直通 | **L1完了後に拡張**。onot 互換外 |
@@ -30,7 +30,8 @@ onot README 基準です。✓ は L3目標です。
 
 * **ファイル名:** `OSS_Notice_*.md` (`findOnotMarkdown` と同規則)。
 * **構造:** upstream `tests/golden/slice_notice.md` を正本 (D-001)。ゴールデン比較では `_Generated:` 行とツール行を [正規化](../src/compat/normalize-notice-md.ts) してから diff。
-* **見出し (`# OSS Notice for …`):** [ADR-006](./decisions/006-onot-yaml-config-and-presets.md) § 見出し — SBOM 名 (プレースホルダ除く) → SPDX `DESCRIBES` → `company.organization` → Ack `noticeProductName` (将来)。
+* **ボイラープレート (定型句):** 論理キー `notice.*` + gettext `%1$s` ([ADR-007](./decisions/007-notice-markdown-i18n.md))。フェーズ A 実装後も **デフォルト `en` 展開は正規化後ゴールデンと一致**。onot 本体に i18n がないため **`locale` は拡張**。表・ライセンス全文は非翻訳。
+* **見出し (`# OSS Notice for …`):** テンプレート `OSS Notice for %1$s` は ADR-007。`%1$s` の優先順は [Acknowledgements ADR-007](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/007-notice-product-name-resolution.md) (L1パイプライン) + [ADR-006](./decisions/006-onot-yaml-config-and-presets.md) § 見出し (単体 `generate`)。
 * **本文セクション (L1最小):**
 
 ```text
@@ -56,7 +57,7 @@ _Generated: yyyy-mm-dd_
 | --- | --- |
 | ゴールデン比較 | 固定 SBOM + `onot.yaml`。比較前に構造を正規化 |
 | 契約テスト | L2: onot と同一 argv |
-| Ack E2E | `pipeline.engine: "oss-notice"` ([001-pipeline-engine.md](./decisions/001-pipeline-engine.md)) |
+| Acknowledgements E2E | `pipeline.engine: "oss-notice"` ([001-pipeline-engine.md](./decisions/001-pipeline-engine.md)) |
 | ホスト実運用 | Cozy Brew `macos-app` — onot 版と意味的同等 (2026-12-10、[pipeline-integration.md](./pipeline-integration.md) § ホスト) |
-| Ack preset テンプレ | `test/preset-onot-parity.test.ts` — 姉妹 `onot.yaml.example` と **バイト一致** ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) C1) |
+| Acknowledgements preset テンプレート | `test/preset-onot-parity.test.ts` — 姉妹 `onot.yaml.example` と **バイト一致** ([ADR-006](./decisions/006-onot-yaml-config-and-presets.md) C1) |
 | onot ピン | [test/onot-version.txt](../test/onot-version.txt) |

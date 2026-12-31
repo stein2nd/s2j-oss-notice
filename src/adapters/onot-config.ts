@@ -12,6 +12,8 @@ export type OnotCompanyConfig = {
 
 export type OnotConfig = {
   company?: OnotCompanyConfig;
+  /** Notice boilerplate locale (ADR-007 phase B). Default `en` when omitted. */
+  locale?: string;
 };
 
 export type OnotConfigInspectRow = {

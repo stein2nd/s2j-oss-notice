@@ -5,6 +5,8 @@ import { detectInputKind, UnknownInputError } from "../adapters/detect-input.js"
 import { isSbomKind, loadSbomFromFile } from "../adapters/load-sbom.js";
 import { isLockfileKind, loadLockfilesFromPaths } from "../adapters/load-lockfile.js";
 import { loadOnotConfig } from "../adapters/onot-config.js";
+import { withNoticeLocaleAsync } from "../l10n/format-msg.js";
+import { resolveNoticeLocale } from "../l10n/resolve-notice-locale.js";
 import {
   fileExtension,
   normalizeOnotFormat,
@@ -43,78 +45,82 @@ async function generateFromSbom(
 ): Promise<GenerateNoticeResult> {
   const sbom = await loadSbomFromFile(options.input, kind);
   const config = await loadOnotConfig(options.configPath);
-  const notice = buildNoticeDocument(sbom, config);
+  const locale = resolveNoticeLocale({ locale: options.locale, config });
 
-  const { extracted, warnings: resolveWarnings } = await resolveExtractedLicenses(
-    notice.packages,
-    sbom.extractedLicenses,
-    { offline: options.offline ?? true },
-  );
+  return withNoticeLocaleAsync(locale, async () => {
+    const notice = buildNoticeDocument(sbom, config);
 
-  const written: Array<{ format: string; path: string }> = [];
-  const allWarnings: string[] = [...notice.warnings, ...resolveWarnings];
-  let primaryContent: string | undefined;
+    const { extracted, warnings: resolveWarnings } = await resolveExtractedLicenses(
+      notice.packages,
+      sbom.extractedLicenses,
+      { offline: options.offline ?? true },
+    );
 
-  const now = new Date();
+    const written: Array<{ format: string; path: string }> = [];
+    const allWarnings: string[] = [...notice.warnings, ...resolveWarnings];
+    let primaryContent: string | undefined;
 
-  for (const format of formats) {
-    const rendered = renderOnotFormat(format, notice, extracted);
-    allWarnings.push(...rendered.warnings);
+    const now = new Date();
 
-    if (options.stdout) {
-      if (formats.length !== 1) {
-        throw new GenerateError("--stdout requires exactly one --format", 1);
+    for (const format of formats) {
+      const rendered = renderOnotFormat(format, notice, extracted);
+      allWarnings.push(...rendered.warnings);
+
+      if (options.stdout) {
+        if (formats.length !== 1) {
+          throw new GenerateError("--stdout requires exactly one --format", 1);
+        }
+        if (rendered.kind === "binary") {
+          throw new GenerateError("--stdout does not support binary output formats", 1);
+        }
+        primaryContent = rendered.content;
+        continue;
       }
+
+      if (options.outFile) {
+        if (formats.length !== 1) {
+          throw new GenerateError("--out-file supports a single --format", 1);
+        }
+        if (rendered.kind === "binary") {
+          await writeFile(options.outFile, rendered.content);
+        } else {
+          await writeFile(options.outFile, rendered.content, "utf8");
+        }
+        written.push({ format, path: options.outFile });
+        if (rendered.kind === "text") {
+          primaryContent = rendered.content;
+        }
+        continue;
+      }
+
+      const outputDir = options.outputDir!;
+      await mkdir(outputDir, { recursive: true });
+      const ext = fileExtension(format);
+      const fileName = outputFilename(sbom.documentName, ext, now);
+      const outputPath = join(outputDir, fileName);
       if (rendered.kind === "binary") {
-        throw new GenerateError("--stdout does not support binary output formats", 1);
-      }
-      primaryContent = rendered.content;
-      continue;
-    }
-
-    if (options.outFile) {
-      if (formats.length !== 1) {
-        throw new GenerateError("--out-file supports a single --format", 1);
-      }
-      if (rendered.kind === "binary") {
-        await writeFile(options.outFile, rendered.content);
+        await writeFile(outputPath, rendered.content);
       } else {
-        await writeFile(options.outFile, rendered.content, "utf8");
+        await writeFile(outputPath, rendered.content, "utf8");
+        if (!primaryContent) {
+          primaryContent = rendered.content;
+        }
       }
-      written.push({ format, path: options.outFile });
-      if (rendered.kind === "text") {
-        primaryContent = rendered.content;
-      }
-      continue;
+      written.push({ format, path: outputPath });
     }
 
-    const outputDir = options.outputDir!;
-    await mkdir(outputDir, { recursive: true });
-    const ext = fileExtension(format);
-    const fileName = outputFilename(sbom.documentName, ext, now);
-    const outputPath = join(outputDir, fileName);
-    if (rendered.kind === "binary") {
-      await writeFile(outputPath, rendered.content);
-    } else {
-      await writeFile(outputPath, rendered.content, "utf8");
-      if (!primaryContent) {
-        primaryContent = rendered.content;
-      }
-    }
-    written.push({ format, path: outputPath });
-  }
+    const warnings = [...new Set(allWarnings)];
+    exitCodeForLicenseStrict(warnings, options.strict ?? false);
 
-  const warnings = [...new Set(allWarnings)];
-  exitCodeForLicenseStrict(warnings, options.strict ?? false);
-
-  return {
-    product: resolveNoticeProductName(sbom, config),
-    content: primaryContent,
-    outputDir: options.outputDir,
-    outputPath: written[0]?.path,
-    written,
-    warnings,
-  };
+    return {
+      product: resolveNoticeProductName(sbom, config),
+      content: primaryContent,
+      outputDir: options.outputDir,
+      outputPath: written[0]?.path,
+      written,
+      warnings,
+    };
+  });
 }
 
 async function generateFromLockfile(options: GenerateNoticeOptions): Promise<GenerateNoticeResult> {

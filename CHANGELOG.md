@@ -4,6 +4,19 @@
 
 ## [unreleased]
 
+## [0.1.0] 2026-12-31
+
+### Added
+
+* **ADR-007 (Notice ボイラープレート i18n):** `src/l10n/` (`notice.en.json` / `notice.ja.json`、公開 `t()`)。**L1** Markdown、[`onot-shared`](src/renderers/onot-shared/offer-of-source.ts)、HTML/PDF の定型句を論理キー `notice.*` 化。**デフォルト `en` は** `normalizeNoticeMarkdown` 後ゴールデンと一致
+* **ロケール:** `generate --locale`、[`onot.yaml`](src/adapters/onot-config.ts) `locale:` (CLI 優先)。姉妹 Acknowledgements は `pipeline.noticeLocale` を子プロセス `--locale` に渡す想定 ([`pipeline-integration.md`](docs/pipeline-integration.md))
+* **gettext (翻訳作業用):** ランタイム正本は JSON。[`l10n/gettext/`](l10n/gettext/) に `notice.pot` / `ja.po`。`npm run l10n:export-pot` / `l10n:sync-json` / `l10n:bootstrap-po` ([`docs/l10n.md`](docs/l10n.md))。`*.mo` は Git 無視
+
+### Docs
+
+* [ADR-007](docs/decisions/007-notice-markdown-i18n.md) 採用・[archive/009](docs/archive/009-notice-markdown-boilerplate-i18n.md) 昇格、[onot-parity.md](docs/onot-parity.md) / [architecture.md](docs/architecture.md) / [api.md](docs/api.md) / [cli.md](docs/cli.md) / [status.md](docs/status.md) 追随 (ADR-007§100% チェックリスト含む)
+* [docs_mod/README.md](docs_mod/README.md): 009昇格済みスタブ (`docs_mod/` は維持)
+
 ## [0.0.8] 2026-12-26
 
 ### Chore
@@ -12,7 +25,7 @@
 
 ### Docs
 
-* [README.md](README.md): **Generation Pipeline**: Ack L1の4段 (Syft、Feluda、本 CLI Notice、Ack コピー)、L0短経路。**表示** は [S2J WP Help Tab](https://github.com/stein2nd/s2j-wp-help-tab) / [S2J About Window](https://github.com/stein2nd/s2j-about-window)、**生成** は本 CLI と Ack
+* [README.md](README.md): **Generation Pipeline**: Acknowledgements L1の4段 (Syft、Feluda、本 CLI Notice、Acknowledgements コピー)、L0短経路。**表示** は [S2J WP Help Tab](https://github.com/stein2nd/s2j-wp-help-tab) / [S2J About Window](https://github.com/stein2nd/s2j-about-window)、**生成** は本 CLI と Ack
 * [status.md](docs/status.md): Inquiry Destination `wordpress` — `generate` (2026-12-25) と WP Help Tab 表示 (2026-12-26)、実運用表・マイルストーン #6を更新
 * [status.md](docs/status.md): 索引 `npm パッケージ` **v0.0.8**、マイルストーン **v0.0.6** / **v0.0.7** / **v0.0.8** を追随
 
@@ -20,7 +33,7 @@
 
 ### Fixed
 
-* [status.md](docs/status.md): Ack ホスト実運用項目 (+1) 後もプロダクトゴール **65/65** のままだった件 → **66/66** (`npm run docs:status-checklist`、`test/status-checklist.test.ts`)
+* [status.md](docs/status.md): Acknowledgements ホスト実運用項目 (+1) 後もプロダクトゴール **65/65** のままだった件 → **66/66** (`npm run docs:status-checklist`、`test/status-checklist.test.ts`)
 
 ### Chore
 
@@ -29,7 +42,7 @@
 
 ### Docs
 
-* [status.md](docs/status.md): Inquiry Destination `wordpress` + `oss-notice` ホスト実運用 (2026-12-25、Notice 出力は変更なし・論点は Ack / fork Syft) ; プロダクトゴール **66/66** (`docs:status-checklist`)
+* [status.md](docs/status.md): Inquiry Destination `wordpress` + `oss-notice` ホスト実運用 (2026-12-25、Notice 出力は変更なし・論点は Acknowledgements / fork Syft) ; プロダクトゴール **66/66** (`docs:status-checklist`)
 
 ## [0.0.6] 2026-12-16
 
@@ -39,7 +52,7 @@
 
 ### Docs
 
-* [status.md](docs/status.md) — L1 **14/14**、Ack 連携 **5/5**、プロダクトゴール **65/65**、Cozy Brew `macos-app` 実運用 (2026-12-10)
+* [status.md](docs/status.md) — L1 **14/14**、Acknowledgements 連携 **5/5**、プロダクトゴール **65/65**、Cozy Brew `macos-app` 実運用 (2026-12-10)
 * [pipeline-integration.md](docs/pipeline-integration.md) / [onot-parity.md](docs/onot-parity.md) / [specs.md](docs/specs.md) — 上記ホスト確認と **0.0.5** 挙動に同期
 
 ### Chore
@@ -95,17 +108,17 @@
 ### Docs
 
 * ADR-004 / ADR-006 / [cli.md](docs/cli.md) / [architecture.md](docs/architecture.md) / [status.md](docs/status.md) (チェックリスト61/61) — 実装と同期
-* [docs/archive/](docs/archive/) — 昇格済み草案007/008；[docs/issues/006-phase-c.md](docs/issues/006-phase-c.md) — フェーズ C 完了 (Epic [#2](https://github.com/stein2nd/s2j-oss-notice/issues/2)、Ack [#2](https://github.com/stein2nd/s2j-acknowledgements/issues/2) クローズ)
+* [docs/archive/](docs/archive/) — 昇格済み草案007/008；[docs/issues/006-phase-c.md](docs/issues/006-phase-c.md) — フェーズ C 完了 (Epic [#2](https://github.com/stein2nd/s2j-oss-notice/issues/2)、Acknowledgements [#2](https://github.com/stein2nd/s2j-acknowledgements/issues/2) クローズ)
 * [publish.md](docs/publish.md) — 同梱 `config/presets/`、リリース前 `sync:presets`
 
 ### Planned
 
-* **v1.0.0** — L1Ack backend、`pipeline.engine: "oss-notice"`
-* **v2.0.0** — L0単体の semver 前面化 (v1公開後)
+* **v1.0.0** — **L1** Acknowledgements backend、`pipeline.engine: "oss-notice"`
+* **v2.0.0** — **L0** 単体の semver 前面化 (v1公開後)
 
 ## [0.0.1] 2026-11-25
 
-開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Ack 連携仕様・テスト。
+開発ベースライン。L0– L3、TypeScript API、`generate`、CI、`test:doctor` ONOT-DOC-001〜005、Acknowledgements 連携仕様・テスト。
 
 [unreleased]: https://github.com/stein2nd/s2j-oss-notice/compare/v0.0.8...HEAD
 [0.0.8]: https://github.com/stein2nd/s2j-oss-notice/releases/tag/v0.0.8

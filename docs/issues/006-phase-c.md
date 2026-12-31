@@ -5,14 +5,14 @@
 | # | 状態 | GitHub |
 | --- | --- | --- |
 | 1: oss-notice `init --preset` | **完了** (C1、`sync:presets`、ONOT-DOC-010) | https://github.com/stein2nd/s2j-oss-notice/issues/1 |
-| 2: Ack preset 文言 | **完了** | https://github.com/stein2nd/s2j-acknowledgements/issues/2 |
+| 2: Acknowledgements preset 文言 | **完了** | https://github.com/stein2nd/s2j-acknowledgements/issues/2 |
 | 3: Epic | **フェーズ C 完了** (D は ADR / status 追跡) | https://github.com/stein2nd/s2j-oss-notice/issues/2 |
 
 **同期:** `npm run sync:presets` + **手動コミット** (`prepack` 自動同期は **しない**)。**CI:** [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) が姉妹を checkout し `ACK_REPO` で `preset-onot-parity` を実行。
 
 **受け入れ (Issue1):**
 
-* [x] `init --preset` 4プリセット + Ack とバイト一致 (契約テスト)
+* [x] `init --preset` 4プリセット + Acknowledgements とバイト一致 (契約テスト)
 * [x] デフォルト `init` → `onot.yaml.example` = `shared` 複製
 * [x] `test:doctor` (010含む)
 * [x] ADR-006 (C1記載)、README / cli.md
@@ -31,15 +31,15 @@
 * `generate --config` が `company:` を Notice 本文に反映
 * `doctor` が `onot.yaml` (onot v1.2.x `company:`) を検証
 
-フェーズ **C** は「**Ack `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Ack と同じ `onot.yaml` テンプレート** を配布します (**完了**)。
+フェーズ **C** は「**Acknowledgements `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Acknowledgements と同じ `onot.yaml` テンプレート** を配布します (**完了**)。
 
 参照: [ADR-004](../decisions/004-doctor-and-init-scope.md) (G2)、[pipeline-integration.md](../pipeline-integration.md)、姉妹 [presets.md](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/presets.md) § パッケージレイアウト。
 
 ## 問題
 
 * `s2j-oss-notice init` は `config/onot.yaml.example` **一種のみ** (preset 別コメントなし)。
-* Ack `init --preset macos-app|ios-app|…` は `presets/<name>/onot.yaml.example` または `presets/shared/onot.yaml.example` をコピーする **正本**。
-* ホストが「YAML だけ足したい」「Ack をたたかない」とき、preset 別コメント付き例が oss-notice から取れない (`init --force` は Ack 済み YAML を **上書き** する)。
+* Acknowledgements `init --preset macos-app|ios-app|…` は `presets/<name>/onot.yaml.example` または `presets/shared/onot.yaml.example` をコピーする **正本**。
+* ホストが「YAML だけ足したい」「Acknowledgements をたたかない」とき、preset 別コメント付き例が oss-notice から取れない (`init --force` は Acknowledgements 済み YAML を **上書き** する)。
 
 ## スコープ (やること)
 
@@ -49,7 +49,7 @@
   * `macos-app` → `presets/macos-app/onot.yaml.example` 相当
   * `ios-app` → `presets/ios-app/onot.yaml.example` 相当
   * `wordpress` → `presets/wordpress/onot.yaml.example` 相当
-  * `dir` → `presets/shared/onot.yaml.example` 相当 (Ack と同じフォールバック規則)
+  * `dir` → `presets/shared/onot.yaml.example` 相当 (Acknowledgements と同じフォールバック規則)
 * 既存: `-o` / `--force` / `--cwd` は維持。
 * `--preset` 未指定時は `config/onot.yaml.example` (**`shared` と同一**、`sync:presets` で更新)。
 
@@ -67,13 +67,13 @@
 
 * [cli.md](../cli.md) § `init`
 * [ADR-006](../decisions/006-onot-yaml-config-and-presets.md) フェーズ C を実装済に更新
-* README: Ack `init` との使い分け
+* README: Acknowledgements `init` との使い分け
 
 ## スコープ外
 
-* `ack.config.json` / Syft / venv / Feluda (Ack `init` 正本)
+* `ack.config.json` / Syft / venv / Feluda (Acknowledgements `init` 正本)
 * **`android-app`** (姉妹 Backlog、フェーズ D まで oss-notice 単独追加しない)
-* Notice カタログ診断の Ack 統合 (ADR-004)
+* Notice カタログ診断の Acknowledgements 統合 (ADR-004)
 
 ## 依存
 
@@ -138,7 +138,7 @@ presets/
 * [x] oss-notice: `init --preset` + 同期契約テスト (Issue **1**)
 * [x] [ADR-006](../decisions/006-onot-yaml-config-and-presets.md) フェーズ C を「実装済」に更新
 * [x] フェーズ C 締め: `npm run sync:presets` + parity / `test:doctor` 通過 (2026-12-07)
-* [ ] フェーズ D: `android-app` は Ack preset 実装後にのみ oss-notice に `--preset android-app` を追加 ([ADR-006](../decisions/006-onot-yaml-config-and-presets.md) § D)
+* [ ] フェーズ D: `android-app` は Acknowledgements preset 実装後にのみ oss-notice に `--preset android-app` を追加 ([ADR-006](../decisions/006-onot-yaml-config-and-presets.md) § D)
 
 トラッキング正本: [docs/issues/006-phase-c.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/issues/006-phase-c.md)。履歴: [docs/archive/008](../archive/008-epic-adr006-phase-cd.md)。
 

@@ -15,14 +15,14 @@
 | --- | --- | --- |
 | `help` | ヘルプ | 実装済 (スタブ) |
 | `generate` | Notice 生成 | **P0 (L1)** |
-| `init` | `onot.yaml` テンプレート (薄型、G2) | Ack `init` がフル正本 |
-| `doctor` | スタンドアローン診断 (Node、bundled カタログ、任意 `-i`、**`onot.yaml` / `company:`**) | 実装済。**パイプライン診断は Ack `doctor` が正本** (G5 / ADR-004) |
+| `init` | `onot.yaml` テンプレート (薄型、G2) | Acknowledgements `init` がフル正本 |
+| `doctor` | スタンドアローン診断 (Node、bundled カタログ、任意 `-i`、**`onot.yaml` / `company:`**) | 実装済。**パイプライン診断は Acknowledgements `doctor` が正本** (G5 / ADR-004) |
 
 ## フォーマット表記 `{@cli:s-h003}`
 
 | 層 | 正本 |
 | --- | --- |
-| CLI (onot 互換) | `md` / `html` / `text` / `pdf` (`-f md` は Ack 実装と同じ) |
+| CLI (onot 互換) | `md` / `html` / `text` / `pdf` (`-f md` は Acknowledgements 実装と同じ) |
 | TypeScript API | `markdown` 等。**`markdown` は `md` のエイリアス** ([api.md](./api.md)) |
 
 ## onot 互換 `generate` (L1) `{@cli:s-h004}`
@@ -41,6 +41,7 @@ s2j-oss-notice generate \
 | `-f` / `--format` | no | デフォルト `md` |
 | `-o` / `--output` | yes (L1) | **ディレクトリのみ** ([ADR-002](./decisions/002-output-flags.md)) |
 | `--config` | no | `onot.yaml` (1.2.x `company:` → 本文の著作権行、Offer of Source、見出し fallback、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md)) |
+| `--locale` | no | ボイラープレートロケール (デフォルト `en`、`ja` 等)。`onot.yaml` `locale:` より優先 ([l10n.md](./l10n.md)) |
 | `--online` | no | L3 |
 | `--json` / `-q` | no | L2 (onot 同等) |
 
@@ -72,12 +73,12 @@ s2j-oss-notice init --force -o ./onot.yaml
 | モード | テンプレート |
 | --- | --- |
 | デフォルト | `config/onot.yaml.example` (`shared` と同一、`sync:presets` で更新) |
-| `--preset macos-app \| ios-app \| wordpress \| dir` | `config/presets/…` (Ack とバイト同期、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md) C1) |
+| `--preset macos-app \| ios-app \| wordpress \| dir` | `config/presets/…` (Acknowledgements とバイト同期、[ADR-006](./decisions/006-onot-yaml-config-and-presets.md) C1) |
 | `--preset dir` | `config/presets/shared/onot.yaml.example` のみ (`dir/` ディレクトリはない) |
 
 `macos-app` / `ios-app` / `wordpress` は **専用ファイルのみ** (`shared` にフォールバックしない)。欠落時は exit **2**。
 
-`ack.config.json` や venv は **作成しません**。フルパイプラインは **`s2j-acknowledgements init --preset …`** です。Ack 済みの `onot.yaml` があるホストで **`s2j-oss-notice init --force` は非推奨** (preset コメントが失われる)。本 CLI は既存時は警告してスキップする。
+`ack.config.json` や venv は **作成しません**。フルパイプラインは **`s2j-acknowledgements init --preset …`** です。Acknowledgements 済みの `onot.yaml` があるホストで **`s2j-oss-notice init --force` は非推奨** (preset コメントが失われる)。本 CLI は既存時は警告してスキップする。
 
 **Exit code (`init` のみ):** 下表。`generate` / `doctor` 固有の code は **各節** を正本とする。共通意味は末尾 [Exit code](#exit-code-l2以降-onot-整合) (L2)。
 
@@ -110,13 +111,13 @@ s2j-oss-notice doctor --config ./onot.yaml
 | `-i` / `--input` | 読み取り可能かつ `detectInputKind` が `unknown` でない |
 
 exit `0` = すべて OK、`1` = いずれか FAIL。
-Syft / onot pip / Ack 設定は **検査しません** (姉妹 `doctor` が正本)。
+Syft / onot pip / Acknowledgements 設定は **検査しません** (姉妹 `doctor` が正本)。
 
 ## Exit code (L2以降 onot 整合) `{@cli:s-h008}`
 
 サブコマンド固有の code (例: `init` の2 = テンプレート不在) は **各サブコマンド節** を正本とし、下表は共通の意味です。
 
-**2は、用法エラーに使いません。** Ack は、子プロセス exit をそのまま伝播します。
+**2は、用法エラーに使いません。** Acknowledgements は、子プロセス exit をそのまま伝播します。
 
 | コード | 意味 |
 | --- | --- |

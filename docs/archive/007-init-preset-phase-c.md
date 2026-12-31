@@ -5,7 +5,7 @@
 
 ## 目的
 
-Ack `init --preset` と同内容の `onot.yaml` テンプレートを、`s2j-oss-notice init --preset` から配布する (G2薄型 `init`、[ADR-004](../decisions/004-doctor-and-init-scope.md))。
+Acknowledgements `init --preset` と同内容の `onot.yaml` テンプレートを、`s2j-oss-notice init --preset` から配布する (G2薄型 `init`、[ADR-004](../decisions/004-doctor-and-init-scope.md))。
 
 ## 採用: C1 (手動/sync コミット)
 
@@ -22,10 +22,10 @@ Ack `init --preset` と同内容の `onot.yaml` テンプレートを、`s2j-oss
 
 姉妹 repo がある環境では **バイト完全一致** (`preset-onot-parity.test.ts`)。改行正規化は行わない。
 
-## Ack `init` との差
+## Acknowledgements `init` との差
 
-| | Ack `init` | `s2j-oss-notice init` |
+| | Acknowledgements `init` | `s2j-oss-notice init` |
 | --- | --- | --- |
 | 既存 `onot.yaml` | **コピーしない** (冪等) | 警告してスキップ (`--force` で上書き) |
 
-Ack 済みホストで `init --force` すると preset コメントが消えるため **非推奨**。
+Acknowledgements 済みホストで `init --force` すると preset コメントが消えるため **非推奨**。

@@ -12,6 +12,8 @@ export type GenerateNoticeOptions = {
   outFile?: string;
   outputDir?: string;
   configPath?: string;
+  /** Overrides `onot.yaml` `locale:` (Acknowledgements passes `pipeline.noticeLocale` here). */
+  locale?: string;
   includeDev?: boolean;
   /** Resolve bundled (or online) license full text in lockfile output (L0). */
   resolveLicenseText?: boolean;

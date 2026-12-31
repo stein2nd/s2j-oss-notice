@@ -2,9 +2,9 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-26 |
+| 最終更新 | 2026-12-31 |
 | 仕様版 (正本) | [specs.md](specs.md) → **1.0.0-spec** |
-| npm パッケージ | `@s2j/oss-notice` **0.0.8** ([package.json](../package.json)) |
+| npm パッケージ | `@s2j/oss-notice` **0.1.0** ([package.json](../package.json)) |
 | onot 比較ピン | [test/onot-version.txt](../test/onot-version.txt) → **1.2.0** |
 
 ---
@@ -22,7 +22,7 @@
 ## 非目的 `{@status:s-h003}`
 
 * onot 全機能の再実装 (Electron / sidecar UI は [domain.md](domain.md) の非目的)。
-* Ack パイプライン本体のタスク管理 (姉妹 [`s2j-acknowledgements`](https://github.com/stein2nd/s2j-acknowledgements) の Backlog)。
+* Acknowledgements パイプライン本体のタスク管理 (姉妹 [`s2j-acknowledgements`](https://github.com/stein2nd/s2j-acknowledgements) の Backlog)。
 * npm **v1.0.0** リリース手順の細目 ([CHANGELOG.md](../CHANGELOG.md) と tag を参照)。
 
 ## 正本との関係 `{@status:s-h004}`
@@ -32,8 +32,9 @@
 | 置き換えレベル L0– L3 | [onot-parity.md](onot-parity.md) |
 | CLI / exit code | [cli.md](cli.md) |
 | 優先度 P0– P2 | [priorities.md](priorities.md) |
-| Ack `pipeline.engine` | [pipeline-integration.md](pipeline-integration.md) |
+| Acknowledgements `pipeline.engine` | [pipeline-integration.md](pipeline-integration.md) |
 | `onot.yaml` / preset / Epic C/D | [decisions/006-onot-yaml-config-and-presets.md](decisions/006-onot-yaml-config-and-presets.md)、[issues/006-phase-c.md](issues/006-phase-c.md) |
+| Notice ボイラープレート i18n | [decisions/007-notice-markdown-i18n.md](decisions/007-notice-markdown-i18n.md)、[archive/009](archive/009-notice-markdown-boilerplate-i18n.md) |
 | アーキテクチャー・ライセンス全文方針 | [architecture.md](architecture.md) |
 | API | [api.md](api.md) |
 
@@ -46,20 +47,21 @@
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (100%) |
 | --- | --- | --- | --- |
 | 仕様 (`docs/`) | 実装済み | 100 | [§仕様・ドキュメント](#status-spec-docs) (7/7) |
-| **L1** Ack backend (P0) | 実装済み | 100 | [§L1](#status-s-status-l1) (14/14) |
+| **L1** Acknowledgements backend (P0) | 実装済み | 100 | [§L1](#status-s-status-l1) (14/14) |
 | **L2** onot CLI 互換 (P1) | 実装済み | 100 | [§L2](#status-l2) (8/8) |
 | **L3** 入出力パリティ (P2) | 実装済み | 100 | [§L3](#status-l3) (7/7) |
 | **L0** lockfile 直通 (P1) | 実装済み | 100 | [§L0](#status-l0) (8/8) |
 | TypeScript API | 実装済み | 100 | [§API](#status-api) (4/4) |
 | テスト・ローカル品質 | 実装済み | 100 | [§品質](#status-quality) (9/9) |
-| Ack パイプライン統合 | 実装済み | 100 | [§Ack 連携](#status-s-status-ack) (5/5) |
+| Acknowledgements パイプライン統合 | 実装済み | 100 | [§Acknowledgements 連携](#status-s-status-ack) (5/5) |
 | CLI `doctor` (スタンドアローン) | 実装済み | 100 | [§doctor](#status-doctor) (2/2) |
+| **ADR-007** Notice i18n ([decisions/007](decisions/007-notice-markdown-i18n.md)) | 完了 (A+B) | 100 | [§ADR-007](#status-s-adr007-i18n) |
 
-**L1完了定義 (npm v1.0.0想定):** **L1チェックリストは100%**。**Ack 連携** は姉妹側で実装済み (姉妹リポジトリへのマージ PR のみ任意)。
+**L1完了定義 (npm v1.0.0想定):** **L1チェックリストは100%**。**Acknowledgements 連携** は姉妹側で実装済み (姉妹リポジトリへのマージ PR のみ任意)。
 
-**プロダクトゴール (L3):** チェックリスト **66項目中66項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
+**プロダクトゴール (L3):** チェックリスト **82項目中82項目** = **100%** (下記 [§100% チェックリスト](#status-s100) の機械集計。`npm run docs:status-checklist` / `test/status-checklist.test.ts` で検証)。
 
-**ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml`: **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Ack 連携](#status-s-status-ack))。**WordPress (2026-12-25):** Local Sites 上の [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) で Ack `wordpress` 経由の `build/ACKNOWLEDGEMENTS.md` (英文 OSS Notice 冒頭、Components、`s2j/wp-help-tab` Copyright 列) — [Ack test-results](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/test-results.md) `Inquiry-Destination-wordpress`。**2026-12-26:** 当該 Markdown を [S2J WP Help Tab](https://github.com/stein2nd/s2j-wp-help-tab) ヘルプタブで表示 (Notice 本文ロケール化は対象外。[wp-help-tab localization_spec](https://github.com/stein2nd/s2j-wp-help-tab/blob/main/docs/localization_spec.md))。
+**ホスト実運用 (参考):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `preset: macos-app` + `pipeline.engine: oss-notice` + `onot.yaml`: **2026-12-10** に Notice 出力を onot 版と意味的同等と確認 ([§Acknowledgements 連携](#status-s-status-ack))。**WordPress (2026-12-25):** Local Sites 上の [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) で Acknowledgements `wordpress` 経由の `build/ACKNOWLEDGEMENTS.md` (英文 OSS Notice 冒頭、Components、`s2j/wp-help-tab` Copyright 列) — [Acknowledgements test-results](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/test-results.md) `Inquiry-Destination-wordpress`。**2026-12-26:** 当該 Markdown を [S2J WP Help Tab](https://github.com/stein2nd/s2j-wp-help-tab) ヘルプタブで表示 (Notice 本文ロケール化は対象外。[wp-help-tab localization_spec](https://github.com/stein2nd/s2j-wp-help-tab/blob/main/docs/localization_spec.md))。
 
 **横断 (ADR-006Epic):** フェーズ A – C 完了 (2026-12-07)。フェーズ D は [§Epic トラッキング](#status-s-status-adr006-epic)(100% 分母外)。
 
@@ -72,13 +74,13 @@
 * [x] [specs.md](specs.md) 索引 (1.0.0-spec)
 * [x] [status.md](status.md) 実装状況の入口と本チェックリスト
 * [x] `docs/` 分割正本 ([domain](domain.md) / [architecture](architecture.md) / [cli](cli.md) 等)
-* [x] [decisions/](decisions/) ADR (pipeline / output / 正本)
+* [x] [decisions/](decisions/) ADR (pipeline / output / 正本 / **007Notice i18n**)
 * [x] [docs_mod/SPEC.md](../docs_mod/SPEC.md) — 正本は `docs/` に移行済み (スタブ)
 * [x] [docs_mod/README.md](../docs_mod/README.md) — 番号規則・昇格フロー
 * [x] GitHub 向け `npm run lint:docs` ([package.json](../package.json))
 * [x] `scripts/apply-heading-tags.py` と `npm run docs:heading-tags` ([specs.md](specs.md) 移行チェックリスト、見出し追加時に実行)
 
-### L1: Ack backend (P0) `{@status:s-status-l1}`
+### L1: Acknowledgements backend (P0) `{@status:s-status-l1}`
 
 正本: [onot-parity.md](onot-parity.md)、[pipeline-integration.md](pipeline-integration.md)、[cli.md](cli.md)
 
@@ -91,11 +93,11 @@
 * [x] `onot-markdown` レンダラー + fixture テスト
 * [x] SBOM 内 `hasExtractedLicensingInfos` の利用
 * [x] SPDX `licenseDeclared` fallback (`licenseConcluded` が `NOASSERTION` 等)
-* [x] SPDX `DESCRIBES` → 見出し製品名 (Ack `host-sbom` SBOM)
+* [x] SPDX `DESCRIBES` → 見出し製品名 (Acknowledgements `host-sbom` SBOM)
 * [x] Markdown `_Generated:` / Offer of Source (onot 文言 + 節末 Copyright)
 * [x] オフライン license 全文 (onot `licenses.json` 同梱、`npm run licenses:sync`)
 * [x] ゴールデン onot diff (`test/golden-slice.test.ts`、正規化比較、CI)
-* [x] Ack パイプライン argv スモーク (`test/ack-pipeline-smoke.test.ts`)
+* [x] Acknowledgements パイプライン argv スモーク (`test/ack-pipeline-smoke.test.ts`)
 
 ### L2: onot CLI 互換 (P1) `{@status:s-status-l2}`
 
@@ -153,26 +155,60 @@
 * [x] `npm run test:doctor` (`scripts/test-doctor.sh`、CI と同内容 + CLI スモーク)
 * [x] GitHub Actions (test / lint / docs / build) (`.github/workflows/ci.yml`)
 * [x] onot ゴールデン diff を CI で実行 (`npm test` 内)
-* [x] Ack プリセットバイト parity (`test/preset-onot-parity.test.ts`、CI `ACK_REPO`)
+* [x] Acknowledgements プリセットバイト parity (`test/preset-onot-parity.test.ts`、CI `ACK_REPO`)
 * [x] ONOT-DOC-010: プリセット `init` スモーク (`npm run test:doctor`)
 
-### Ack パイプライン統合 `{@status:s-status-ack}`
+### Acknowledgements パイプライン統合 `{@status:s-status-ack}`
 
 正本: [decisions/001-pipeline-engine.md](decisions/001-pipeline-engine.md)、[pipeline-integration.md](pipeline-integration.md)
 
 * [x] ADR-001 `engine: "oss-notice"`
 * [x] 本リポジトリの統合仕様 ([pipeline-integration.md](pipeline-integration.md))
 * [x] [`s2j-acknowledgements` `pipeline.md`](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/pipeline.md) 更新 (`engine` 節・`oss-notice` コマンド形)
-* [x] Ack 側 `pipeline.engine: "oss-notice"` 実装と E2E (`notice-generate.ts`、姉妹 `notice-engine.test.ts`)
+* [x] Acknowledgements 側 `pipeline.engine: "oss-notice"` 実装と E2E (`notice-generate.ts`、姉妹 `notice-engine.test.ts`)
 * [x] ホスト実運用: Cozy Brew `macos-app` + `oss-notice` (製品名、GPL Licenses、`_Generated:`、Offer / `company:`、**@0.0.5**、2026-12-10)
-* [x] ホスト実運用: Inquiry Destination `wordpress` + `oss-notice` (2026-12-25、Ack unreleased + fork Syft、テストベッド Local Sites)
+* [x] ホスト実運用: Inquiry Destination `wordpress` + `oss-notice` (2026-12-25、Acknowledgements unreleased + fork Syft、テストベッド Local Sites)
 
 ### CLI `doctor` (スタンドアローン) `{@status:s-status-doctor}`
 
-正本: [cli.md](cli.md) — Ack `doctor` が engine 確認の正本
+正本: [cli.md](cli.md) — Acknowledgements `doctor` が engine 確認の正本
 
 * [x] `s2j-oss-notice doctor` (Node v22+、bundled カタログ、`-i` 形式判定、`src/bin/doctor.ts`)
 * [x] `onot.yaml` / `company:` 検証 (ADR-006B、`inspectOnotConfig`)
+
+### ADR-007: Notice ボイラープレート i18n `{@status:s-adr007-i18n}`
+
+正本: [decisions/007-notice-markdown-i18n.md](decisions/007-notice-markdown-i18n.md)、[archive/009](archive/009-notice-markdown-boilerplate-i18n.md)
+
+#### 仕様 (昇格完了) `{@status:s-adr007-phase0}`
+
+* [x] ADR-007採用 + [archive/009](archive/009-notice-markdown-boilerplate-i18n.md) (2026-12-31)
+* [x] 正本追随 ([onot-parity.md](onot-parity.md)、[architecture.md](architecture.md)、[pipeline-integration.md](pipeline-integration.md)、[specs.md](specs.md)、[api.md](api.md))
+* [x] [onot-parity.md](onot-parity.md) § ボイラープレート (`notice.*` / デフォルト `en`)
+
+#### フェーズ A — 必須 (実装) `{@status:s-adr007-phase-a}`
+
+* [x] `src/l10n/notice.en.json` ([archive/009](archive/009-notice-markdown-boilerplate-i18n.md) 第6節 msgid 一覧)
+* [x] `src/l10n/format-msg.ts`: 公開 `t()`、内部 `formatMsg`、ユニットテスト (`%1$s` / 引数不足)
+* [x] [`build-notice.ts`](../src/core/build-notice.ts): `t("notice.title", productName)` のみ (`render` は `doc.title`)
+* [x] [`offer-of-source.ts`](../src/renderers/onot-shared/offer-of-source.ts) / [`footer.ts`](../src/renderers/onot-shared/footer.ts): `t()`
+* [x] [`onot-markdown/render.ts`](../src/renderers/onot-markdown/render.ts): intro、見出し、表ヘッダー **4× `t()`**、licenses ラベル
+* [x] ゴールデン: `normalizeNoticeMarkdown` 後、現行と一致 ([`test/golden-slice.test.ts`](../test/golden-slice.test.ts))
+* [x] `npm test` / `npm run test:doctor` green (フェーズ A マージ時)
+
+#### フェーズ A — 推奨 (任意) `{@status:s-adr007-phase-a-opt}`
+
+* [x] [`onot-html/render.ts`](../src/renderers/onot-html/render.ts): intro / Offer / generator を `t()` 共有
+* [x] [`onot-pdf/render.ts`](../src/renderers/onot-pdf/render.ts): 同上
+
+#### フェーズ B — locale `{@status:s-adr007-phase-b}`
+
+* [x] `notice.<locale>.json` (例: [`notice.ja.json`](../src/l10n/notice.ja.json))
+* [x] `generate --locale` または `onot.yaml` `locale:`
+* [x] Acknowledgements `pipeline.noticeLocale` 伝播 ([config-schema](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/config-schema.md)、姉妹 `oss-notice.ts`)
+* [x] `.pot` export 手順 ([`docs/l10n.md`](l10n.md)、`npm run l10n:export-pot`)
+
+**対象外 (フェーズ A でチェックしない):** L0 [`acknowledgements-markdown`](../src/renderers/acknowledgements-markdown/render.ts)、[`onot-text`](../src/renderers/onot-text/render.ts) ハードコード維持 ([ADR-007](decisions/007-notice-markdown-i18n.md) § フェーズ A)。
 
 ## ADR-006Epic トラッキング (分母外) `{@status:s-status-adr006-epic}`
 
@@ -181,10 +217,10 @@
 | 項目 | 状態 |
 | --- | --- |
 | フェーズ A/B/C (oss-notice) | 完了 |
-| 姉妹 Ack #2 (preset コメント、`presets.md` C1段落) | 完了 (2026-12-07) |
+| 姉妹 Acknowledgements #2 (preset コメント、`presets.md` C1段落) | 完了 (2026-12-07) |
 | `sync:presets` + parity / `test:doctor` | CI + ローカル検証済 |
 | Cozy Brew `macos-app` パイプライン | **ホストで確認済** (2026-12-10、npm **0.0.5**) |
-| フェーズ D `android-app` | 待機 (Ack preset 先行) |
+| フェーズ D `android-app` | 待機 (Acknowledgements preset 先行) |
 
 ## ゲート外・任意 `{@status:s-status-gates}`
 
@@ -193,10 +229,10 @@
 | # | 内容 | 備考 |
 | --- | --- | --- |
 | G1 | onot Electron / desktop UI | [onot-parity.md](onot-parity.md) 非対象 |
-| G2 | `init` で `onot.yaml` 生成 | ✅ 薄型 `init` + `--preset` (ADR-006C1)、Ack `init` がフル正本 |
+| G2 | `init` で `onot.yaml` 生成 | ✅ 薄型 `init` + `--preset` (ADR-006C1)、Acknowledgements `init` がフル正本 |
 | G3 | Excel SBOM ingest | onot にあるが S2J ホスト典型外 |
 | G4 | npm **v2.0.0** 以降の L0単体製品化 | ✅ [ADR-005](decisions/005-npm-release-l0-standalone.md)、[l0-standalone.md](l0-standalone.md) (tag は v1.0.0後) |
-| G5 | 本 CLI `doctor` と Ack `doctor` の重複回避 | ✅ [ADR-004](decisions/004-doctor-and-init-scope.md)、`doctor` スコープ分離 |
+| G5 | 本 CLI `doctor` と Acknowledgements `doctor` の重複回避 | ✅ [ADR-004](decisions/004-doctor-and-init-scope.md)、`doctor` スコープ分離 |
 
 **補足:** [§機能スナップショット](#status-s-h006) は運用目線の短文。機械集計は [§100% チェックリスト](#status-s100) を参照。
 
@@ -208,11 +244,11 @@
 
 | レベル | 完了率 (チェックリスト) | ひと言 |
 | --- | --- | --- |
-| L1: Ack backend | 100% (14/14) | SPDX → Notice、Declared fallback / DESCRIBES 見出し、ゴールデン diff |
+| L1: Acknowledgements backend | 100% (14/14) | SPDX → Notice、Declared fallback / DESCRIBES 見出し、ゴールデン diff |
 | L2: CLI | 100% (8/8) | argv / exit / 警告は onot 契約テスト済み |
 | L3: 入出力 | 100% (7/7) | CDX XML、SPDX 方言、PDF 構造化完了 |
 | L0: lockfile | 100% (8/8) | pnpm / yarn、ライセンス全文、複数 lock マージ |
-| 姉妹 Ack | 100% (5/5) | `engine: oss-notice` + **Cozy Brew macos-app** 実運用確認 |
+| 姉妹 Acknowledgements | 100% (5/5) | `engine: oss-notice` + **Cozy Brew macos-app** 実運用確認 |
 
 **プロダクトゴール (L3全体):** チェックリスト **100%** ([§機能一覧](#status-s-features) 参照)
 
@@ -233,7 +269,7 @@
 | onot ゴールデン diff | ✅ | `test/golden-slice.test.ts` |
 | `pipeline.engine: "oss-notice"` | ✅ | 姉妹 `notice-generate.ts` |
 | `doctor` | ✅ | スタンドアローン + `onot.yaml` 検証 |
-| `init --preset` | ✅ | C1同梱、Ack バイト parity |
+| `init --preset` | ✅ | C1同梱、Acknowledgements バイト parity |
 | `company:` → Notice 本文 | ✅ | ADR-006A |
 | L1macos-app ホスト | ✅ | Cozy Brew、`ack.config.json` preset + `onot.yaml` |
 | L1wordpress ホスト (参考) | ✅ | Inquiry Destination、generate (2026-12-25) + WP Help Tab 表示 (2026-12-26) |
@@ -247,12 +283,12 @@
 
 | # | initiative | 状態 |
 | --- | --- | --- |
-| 1 | フェーズ D `android-app` | 待機 (Ack preset 後、[ADR-006](decisions/006-onot-yaml-config-and-presets.md) § D) |
+| 1 | フェーズ D `android-app` | 待機 (Acknowledgements preset 後、[ADR-006](decisions/006-onot-yaml-config-and-presets.md) § D) |
 | 2 | onot ゴールデン diff + CI | 完了 |
 | 3 | `@s2j/acknowledgements` `engine: "oss-notice"` | 完了 |
 | 4 | `test:doctor` (010含む) / CI `ACK_REPO` | 完了 |
 | 5 | Cozy Brew `macos-app` + `oss-notice` 実運用 | 完了 (2026-12-10) |
-| 6 | Inquiry Destination `wordpress` + `oss-notice` (Ack → ヘルプ表示) | 完了 (2026-12-25: generate、2026-12-26: [wp-help-tab](https://github.com/stein2nd/s2j-wp-help-tab) 手動 Pass) |
+| 6 | Inquiry Destination `wordpress` + `oss-notice` (Acknowledgements → ヘルプ表示) | 完了 (2026-12-25: generate、2026-12-26: [wp-help-tab](https://github.com/stein2nd/s2j-wp-help-tab) 手動 Pass) |
 
 ---
 
@@ -268,8 +304,9 @@
 * **ADR-006 (0.0.2)** — `company:` 本文反映、`doctor` `onot.yaml`、`init --preset` + C1、テンプレート解決の厳格化 ([CHANGELOG.md](../CHANGELOG.md))
 * **v0.0.5** — **L1** Notice パリティ + Cozy Brew `macos-app` 実運用確認 ([CHANGELOG.md](../CHANGELOG.md))
 * **v0.0.6** — 開発依存の更新 ([CHANGELOG.md](../CHANGELOG.md))
-* **v0.0.7** — `package-lock` 版同期スクリプト、チェックリスト **66/66** ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.0.7** — `package-lock` バージョン同期スクリプト、チェックリスト **66/66** ([CHANGELOG.md](../CHANGELOG.md))
 * **v0.0.8** — README **Generation Pipeline**、WP Help Tab 実運用メモ ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.1.0** — ADR-007 Notice ボイラープレート i18n、ロケール、`l10n/gettext` ([CHANGELOG.md](../CHANGELOG.md))
 
 ---
 
@@ -277,6 +314,6 @@
 
 * [specs.md](specs.md) — 仕様書一覧
 * [onot-parity.md](onot-parity.md) — 置き換えレベルと検証
-* [pipeline-integration.md](pipeline-integration.md) — Ack 連携
+* [pipeline-integration.md](pipeline-integration.md) — Acknowledgements 連携
 * [issues/006-phase-c.md](issues/006-phase-c.md) — ADR-006 (Epic トラッキング)
 * [README.md](../README.md) — クイックスタート

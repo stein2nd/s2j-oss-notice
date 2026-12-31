@@ -5,15 +5,15 @@
 * `generate --config` が `company:` を Notice 本文に反映
 * `doctor` が `onot.yaml` (onot v1.2.x `company:`) を検証
 
-フェーズ **C** は「**Ack `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Ack と同じ `onot.yaml` テンプレート** を配布します (**完了**)。
+フェーズ **C** は「**Acknowledgements `init` を二重実装しない**」前提で、`s2j-oss-notice init --preset …` から **Acknowledgements と同じ `onot.yaml` テンプレート** を配布します (**完了**)。
 
 参照: [ADR-004](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/decisions/004-doctor-and-init-scope.md) (G2)、[pipeline-integration.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/pipeline-integration.md)、姉妹 [presets.md](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/presets.md) § パッケージレイアウト。
 
 ## 問題
 
 * `s2j-oss-notice init` は `config/onot.yaml.example` **1種のみ** (preset 別コメントなし)。
-* Ack `init --preset macos-app|ios-app|…` は `presets/<name>/onot.yaml.example` または `presets/shared/onot.yaml.example` をコピーする **正本**。
-* ホストが「YAML だけ足したい」「Ack を叩かない」とき、preset 別コメント付き例が oss-notice から取れない (`init --force` は Ack 済み YAML を **上書き** する)。
+* Acknowledgements `init --preset macos-app|ios-app|…` は `presets/<name>/onot.yaml.example` または `presets/shared/onot.yaml.example` をコピーする **正本**。
+* ホストが「YAML だけ足したい」「Acknowledgements を叩かない」とき、preset 別コメント付き例が oss-notice から取れない (`init --force` は Acknowledgements 済み YAML を **上書き** する)。
 
 ## スコープ (やること)
 
@@ -35,12 +35,12 @@
 ## スコープ外
 
 * `ack.config.json` / Syft / venv / Feluda
-* **`android-app`** (フェーズ D、Ack 先行)
-* Ack へのカタログ doctor 統合
+* **`android-app`** (フェーズ D、Acknowledgements 先行)
+* Acknowledgements へのカタログ doctor 統合
 
 ## 依存
 
-* Ack 側 preset 文言: https://github.com/stein2nd/s2j-acknowledgements/issues/2
+* Acknowledgements 側 preset 文言: https://github.com/stein2nd/s2j-acknowledgements/issues/2
 
 トラッキング: [docs/issues/006-phase-c.md](https://github.com/stein2nd/s2j-oss-notice/blob/main/docs/issues/006-phase-c.md)
 

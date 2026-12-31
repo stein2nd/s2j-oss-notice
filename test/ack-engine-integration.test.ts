@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 const ackRoot = join(fileURLToPath(new URL(".", import.meta.url)), "../../s2j-acknowledgements");
 const ackGenerate = join(ackRoot, "src/application/pipeline.ts");
+const ackOssNotice = join(ackRoot, "src/application/oss-notice.ts");
 
 /**
  * Ack パイプラインが `pipeline.engine: "oss-notice"` を解釈する (姉妹リポジトリ E2E の読み取り検証)。
@@ -19,6 +20,17 @@ describe("Ack engine integration (sibling repo)", () => {
       expect(source).toContain("resolveNoticeEngine");
       expect(source).toContain("runNoticeGenerate");
       expect(source).toContain("oss-notice");
+    },
+  );
+
+  it.skipIf(!existsSync(ackOssNotice))(
+    "ack oss-notice passes pipeline.noticeLocale as --locale",
+    async () => {
+      const source = await import("node:fs/promises").then((fs) =>
+        fs.readFile(ackOssNotice, "utf8"),
+      );
+      expect(source).toContain("noticeLocale");
+      expect(source).toContain('"--locale"');
     },
   );
 });
