@@ -4,6 +4,12 @@
 
 ## [unreleased]
 
+## [0.1.1] 2026-12-31
+
+### Fixed
+
+* [status.md](docs/status.md): v0.1.0マイルストーン文言の textlint (`test:doctor` / CI、npm-publish ワークフロー)
+
 ## [0.1.0] 2026-12-31
 
 ### Added

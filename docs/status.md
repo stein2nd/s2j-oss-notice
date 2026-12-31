@@ -4,7 +4,7 @@
 | --- | --- |
 | 最終更新 | 2026-12-31 |
 | 仕様版 (正本) | [specs.md](specs.md) → **1.0.0-spec** |
-| npm パッケージ | `@s2j/oss-notice` **0.1.0** ([package.json](../package.json)) |
+| npm パッケージ | `@s2j/oss-notice` **0.1.1** ([package.json](../package.json)) |
 | onot 比較ピン | [test/onot-version.txt](../test/onot-version.txt) → **1.2.0** |
 
 ---
@@ -307,6 +307,7 @@
 * **v0.0.7** — `package-lock` バージョン同期スクリプト、チェックリスト **66/66** ([CHANGELOG.md](../CHANGELOG.md))
 * **v0.0.8** — README **Generation Pipeline**、WP Help Tab 実運用メモ ([CHANGELOG.md](../CHANGELOG.md))
 * **v0.1.0** — Notice ボイラープレート i18n (ADR-007)、ロケール、`l10n/gettext` ([CHANGELOG.md](../CHANGELOG.md))
+* **v0.1.1** — [status.md](status.md) textlint (CI `test:doctor`) ([CHANGELOG.md](../CHANGELOG.md))
 
 ---
 
